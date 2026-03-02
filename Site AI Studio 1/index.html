@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campo Analítico by Coutinho Analytics</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts -->
+    <!-- Google Fonts: Outfit (Editorial) + Inter (UI) -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/app.css">
+
+    <script src="assets/js/env.js"></script>
+    <script type="module" src="assets/js/supabaseClient.js"></script>
+
+
+    <script>
+        console.log("[ENV] window.__ENV__ =", window.__ENV__);
+        console.log("[ENV] SUPABASE_URL =", window.__ENV__?.SUPABASE_URL);
+        console.log("[ENV] SUPABASE_ANON_KEY começa com =", (window.__ENV__?.SUPABASE_ANON_KEY || "").slice(0, 10));
+    </script>
+
+
+    <!-- Core JS -->
+    <script src="assets/js/core/db.js"></script>
+    <script src="assets/js/core/auth.js"></script>
+
+    <script type="module" src="assets/js/supabaseClient.js"></script>
+    <!-- Tailwind Config for Custom Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'campo-green': '#4E9258',
+                        'campo-gold': '#D4AF37',
+                        'campo-dark': '#121212',
+                        'campo-dark-light': '#1E1E1E',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-campo-dark text-gray-200 antialiased selection:bg-campo-gold selection:text-black premium-bg-gradient">
+
+    <!-- ========================================== -->
+    <!-- VISÃO PÚBLICA (SITE INSTITUCIONAL) -->
+    <!-- ========================================== -->
+    <div id="public-view">
+        <!-- 1️⃣ Header (Topo Fixo) -->
+        <header id="main-header"
+            class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-campo-dark/90 backdrop-blur-md border-b border-white/5 py-4">
+            <div class="container mx-auto px-6 flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    <div
+                        class="w-8 h-8 bg-gradient-to-br from-campo-gold to-yellow-600 rounded-md flex items-center justify-center text-black font-bold text-xl shadow-lg shadow-campo-gold/20">
+                        CA</div>
+                    <h1 class="text-2xl font-bold tracking-tight text-white">
+                        Campo<span class="text-campo-gold font-light">Analítico</span>
+                    </h1>
+                </div>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#inicio"
+                        class="text-gray-300 hover:text-campo-gold font-medium transition-colors text-sm uppercase tracking-wide">Início</a>
+                    <a href="#servicos"
+                        class="text-gray-300 hover:text-campo-gold font-medium transition-colors text-sm uppercase tracking-wide">Serviços</a>
+                    <a href="#metodologia"
+                        class="text-gray-300 hover:text-campo-gold font-medium transition-colors text-sm uppercase tracking-wide">Metodologia</a>
+                    <a href="#projetos"
+                        class="text-gray-300 hover:text-campo-gold font-medium transition-colors text-sm uppercase tracking-wide">Projetos</a>
+                    <a href="#contato"
+                        class="text-gray-300 hover:text-campo-gold font-medium transition-colors text-sm uppercase tracking-wide">Contato</a>
+                    <a href="apresentacao_mapa_navegacao.html" target="_blank"
+                        class="flex items-center gap-1 text-campo-gold hover:text-white font-bold transition-colors text-sm uppercase tracking-wide border border-campo-gold/30 rounded px-2 py-1 hover:bg-campo-gold/10">
+                        <i data-lucide="map" class="w-3 h-3"></i>
+                        Mapa de Bordo
+                    </a>
+                </nav>
+
+                <!-- CTA Desktop -->
+                <div class="hidden md:block">
+                    <a href="login.html"
+                        class="flex items-center gap-2 bg-campo-gold hover:bg-yellow-500 text-black px-5 py-2 rounded-full font-bold text-sm transition-all shadow-lg hover:shadow-campo-gold/40 transform hover:-translate-y-0.5">
+                        <i data-lucide="user-circle" class="w-4 h-4"></i>
+                        Fazer Login
+                    </a>
+                </div>
+
+                <!-- Botão Mobile -->
+                <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+                    <i data-lucide="menu" id="menu-icon" class="w-7 h-7"></i>
+                    <i data-lucide="x" id="close-icon" class="hidden w-7 h-7"></i>
+                </button>
+            </div>
+
+            <!-- Menu Mobile -->
+            <div id="mobile-menu"
+                class="hidden md:hidden absolute top-full left-0 w-full bg-campo-dark border-t border-white/10 shadow-2xl flex flex-col p-6 gap-4">
+                <a href="#inicio" class="text-lg font-medium text-gray-200 hover:text-campo-gold mobile-link">Início</a>
+                <a href="#servicos"
+                    class="text-lg font-medium text-gray-200 hover:text-campo-gold mobile-link">Serviços</a>
+                <a href="#metodologia"
+                    class="text-lg font-medium text-gray-200 hover:text-campo-gold mobile-link">Metodologia</a>
+                <a href="#projetos"
+                    class="text-lg font-medium text-gray-200 hover:text-campo-gold mobile-link">Projetos</a>
+                <a href="#contato"
+                    class="text-lg font-medium text-gray-200 hover:text-campo-gold mobile-link">Contato</a>
+                <a href="login.html"
+                    class="text-lg font-bold text-gray-200 hover:text-campo-gold mobile-link flex items-center gap-2">
+                    <i data-lucide="user-circle" class="w-5 h-5"></i> Fazer Login
+                </a>
+                <a href="apresentacao_mapa_navegacao.html" target="_blank"
+                    class="text-lg font-bold text-campo-gold hover:text-white mobile-link flex items-center gap-2">
+                    <i data-lucide="map" class="w-5 h-5"></i> Mapa de Bordo
+                </a>
+                <a href="https://wa.me/5531995930687?text=Ol%C3%A1!+Tenho+interesse+em+conhecer+o+Campo+Anal%C3%ADtico+e+adquirir+um+acesso+(Login%2FSenha).+Gostaria+de+saber+mais+sobre+a+ferramenta+e+se+h%C3%A1+possibilidade+de+um+Trial."
+                    target="_blank"
+                    class="flex justify-center items-center gap-2 bg-campo-gold text-black px-5 py-3 rounded-lg font-bold w-full mt-2">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    Falar no WhatsApp
+                </a>
+            </div>
+        </header>
+
+        <main class="flex-grow">
+            <!-- 2️⃣ Hero Section -->
+            <section id="inicio"
+                class="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+                <!-- Imagem de Fundo -->
+                <div class="absolute inset-0 z-0">
+                    <img src="https://static.mundoeducacao.uol.com.br/mundoeducacao/2021/07/pes-com-chuteiras-disputando-por-bola-em-campo-de-futebol.jpg"
+                        alt="Estádio de Futebol" class="w-full h-full object-cover opacity-60" />
+                    <!-- Gradiente de Overlay Premium -->
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-campo-dark via-campo-dark/90 to-campo-green/20 mix-blend-multiply">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-campo-dark via-transparent to-transparent"></div>
+                </div>
+
+                <!-- Conteúdo Hero -->
+                <div
+                    class="container mx-auto px-6 relative z-10 text-center md:text-left flex flex-col items-center md:items-start max-w-5xl animate-fade-in-up">
+                    <span
+                        class="bg-white/10 border border-white/20 backdrop-blur-md text-campo-gold px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-6 shadow-glow">
+                        Inteligência Esportiva
+                    </span>
+                    <h1
+                        class="text-4xl md:text-6xl font-extrabold text-white leading-tight mb-8 drop-shadow-lg tracking-tight">
+                        Dados revelam o jogo além do que os olhos enxergam
+                    </h1>
+                    <p
+                        class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl font-light leading-relaxed border-l-4 border-campo-gold pl-6">
+                        Sua plataforma de análise de desempenho e inteligência de dados.
+                        Transforme informações em resultados.
+                        <br>
+                        A Coutinho Analytics por meio da Plataforma Campo Analítico oferece a visão privilegiada que seu
+                        clube precisa para vencer dentro e fora de campo
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+                        <!-- Botão de Login Modificado -->
+                        <!-- Botão de Login Modificado -->
+                        <a href="login.html"
+                            class="flex items-center justify-center gap-2 bg-gradient-to-r from-campo-gold to-yellow-600 hover:to-yellow-500 text-black text-lg font-bold px-8 py-4 rounded-lg transition-all shadow-lg hover:shadow-campo-gold/50 transform hover:-translate-y-1 w-full sm:w-auto uppercase tracking-wide">
+                            Login e senha
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                        <a href="https://wa.me/5531995930687?text=Ol%C3%A1!+Tenho+interesse+em+conhecer+o+Campo+Anal%C3%ADtico+e+adquirir+um+acesso+(Login%2FSenha).+Gostaria+de+saber+mais+sobre+a+ferramenta+e+se+h%C3%A1+possibilidade+de+um+Trial."
+                            target="_blank"
+                            class="flex items-center justify-center gap-2 bg-transparent border border-white/30 hover:bg-white/10 hover:border-white text-white text-lg font-semibold px-8 py-4 rounded-lg transition-all w-full sm:w-auto backdrop-blur-sm cursor-pointer">
+                            Ainda não tenho login e senha
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3️⃣ Seção de Serviços -->
+            <section id="servicos" class="py-24 bg-campo-dark relative">
+                <div
+                    class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-campo-gold/30 to-transparent">
+                </div>
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">Nossas Soluções</h2>
+                        <div
+                            class="w-24 h-1 bg-gradient-to-r from-transparent via-campo-gold to-transparent mx-auto rounded-full">
+                        </div>
+                        <p class="mt-6 text-gray-400 max-w-2xl mx-auto text-lg font-light">
+                            Ferramentas profissionais desenhadas para elevar o nível de gestão e análise técnica.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Card 1 -->
+                        <div class="premium-card p-8 group">
+                            <div
+                                class="bg-white/5 w-20 h-20 rounded-2xl flex items-center justify-center mb-6 border border-white/10 group-hover:border-campo-gold/50 group-hover:bg-campo-gold/10 transition-all duration-500">
+                                <i data-lucide="bar-chart-3"
+                                    class="text-campo-gold w-10 h-10 group-hover:scale-110 transition-transform"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Dashboards</h3>
+                            <p class="text-gray-400 leading-relaxed text-sm">Visualização de dados e indicadores
+                                estratégicos para acompanhamento e geração de insights.</p>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="premium-card p-8 group">
+                            <div
+                                class="bg-white/5 w-20 h-20 rounded-2xl flex items-center justify-center mb-6 border border-white/10 group-hover:border-campo-gold/50 group-hover:bg-campo-gold/10 transition-all duration-500">
+                                <i data-lucide="brain-circuit"
+                                    class="text-campo-gold w-10 h-10 group-hover:scale-110 transition-transform"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Data Science & IA</h3>
+                            <p class="text-gray-400 leading-relaxed text-sm">Aplicação de algoritmos avançados de
+                                Inteligência Artificial e modelos de similaridade para otimizar o Scouting e
+                                identificação de atletas.</p>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="premium-card p-8 group">
+                            <div
+                                class="bg-white/5 w-20 h-20 rounded-2xl flex items-center justify-center mb-6 border border-white/10 group-hover:border-campo-gold/50 group-hover:bg-campo-gold/10 transition-all duration-500">
+                                <i data-lucide="file-spreadsheet"
+                                    class="text-campo-gold w-10 h-10 group-hover:scale-110 transition-transform"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Monte o seu Relatório</h3>
+                            <p class="text-gray-400 leading-relaxed text-sm">Soluções personalizadas de Business
+                                Intelligence e relatórios sob demanda para sua necessidade específica.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4️⃣ Seção Metodologia (Ciclo Data Science) -->
+            <section id="metodologia" class="py-24 relative overflow-hidden">
+                <!-- Background Image (Winners/Stadium) -->
+                <!-- Background Image (Winners/Stadium) -->
+                <div class="absolute inset-0">
+                    <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?q=80&w=2000&auto=format&fit=crop"
+                        alt="Victory Background" class="w-full h-full object-cover opacity-50">
+                    <!-- Gradient Overlay: Adjusted for text readability -->
+                    <div class="absolute inset-0 bg-gradient-to-b from-campo-dark via-campo-dark/70 to-campo-dark">
+                    </div>
+                </div>
+
+                <div class="container mx-auto px-6 relative z-10">
+                    <div class="text-center mb-16">
+                        <span class="text-campo-gold font-bold tracking-wider uppercase text-sm">Metodologia</span>
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">O Ciclo da Ciência de Dados</h2>
+                        <p class="text-gray-400 mt-4 max-w-2xl mx-auto">Um framework analítico que transforma dados em
+                            inteligência estratégica e vantagem competitiva.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-8 relative">
+                        <!-- Connecting Line (Desktop Only) -->
+                        <div
+                            class="hidden md:block absolute top-12 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-campo-gold/30 to-transparent -z-10">
+                        </div>
+
+                        <!-- Step 1 -->
+                        <div class="flex flex-col items-center group relative">
+                            <div
+                                class="w-24 h-24 bg-gray-900/80 rounded-full flex items-center justify-center border-2 border-rose-600/30 group-hover:border-rose-600 group-hover:shadow-[0_0_20px_rgba(225,29,72,0.5)] transition-all duration-300 mb-6 backdrop-blur-sm z-10">
+                                <i data-lucide="target" class="text-rose-500 w-10 h-10"></i>
+                                <div
+                                    class="absolute -top-2 -right-2 w-8 h-8 bg-rose-600 rounded-full flex items-center justify-center text-white font-bold text-sm">
+                                    1</div>
+                            </div>
+                            <h3 class="text-lg font-bold text-campo-gold mb-2 drop-shadow-md uppercase tracking-wide">
+                                Objetivo</h3>
+                            <p
+                                class="text-gray-200 text-xs text-center leading-relaxed px-2 font-medium drop-shadow-sm">
+                                Diagnóstico preciso das necessidades do negócio e definição estratégica de objetivos.
+                            </p>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="flex flex-col items-center group relative">
+                            <div
+                                class="w-24 h-24 bg-gray-900/80 rounded-full flex items-center justify-center border-2 border-amber-500/30 group-hover:border-amber-500 group-hover:shadow-[0_0_20px_rgba(245,158,11,0.5)] transition-all duration-300 mb-6 backdrop-blur-sm z-10">
+                                <i data-lucide="database" class="text-amber-400 w-10 h-10"></i>
+                                <div
+                                    class="absolute -top-2 -right-2 w-8 h-8 bg-amber-500 rounded-full flex items-center justify-center text-black font-bold text-sm">
+                                    2</div>
+                            </div>
+                            <h3 class="text-lg font-bold text-campo-gold mb-2 drop-shadow-md uppercase tracking-wide">
+                                Engenharia</h3>
+                            <p
+                                class="text-gray-200 text-xs text-center leading-relaxed px-2 font-medium drop-shadow-sm">
+                                Coleta estruturada, saneamento e organização das bases de dados (ETL).
+                            </p>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="flex flex-col items-center group relative">
+                            <div
+                                class="w-24 h-24 bg-gray-900/80 rounded-full flex items-center justify-center border-2 border-teal-500/30 group-hover:border-teal-500 group-hover:shadow-[0_0_20px_rgba(20,184,166,0.5)] transition-all duration-300 mb-6 backdrop-blur-sm z-10">
+                                <i data-lucide="search" class="text-teal-400 w-10 h-10"></i>
+                                <div
+                                    class="absolute -top-2 -right-2 w-8 h-8 bg-teal-500 rounded-full flex items-center justify-center text-black font-bold text-sm">
+                                    3</div>
+                            </div>
+                            <h3 class="text-lg font-bold text-campo-gold mb-2 drop-shadow-md uppercase tracking-wide">
+                                Exploração</h3>
+                            <p
+                                class="text-gray-200 text-xs text-center leading-relaxed px-2 font-medium drop-shadow-sm">
+                                Análise diagnóstica para mapear padrões de performance e tendências.
+                            </p>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="flex flex-col items-center group relative">
+                            <div
+                                class="w-24 h-24 bg-gray-900/80 rounded-full flex items-center justify-center border-2 border-blue-600/30 group-hover:border-blue-600 group-hover:shadow-[0_0_20px_rgba(37,99,235,0.5)] transition-all duration-300 mb-6 backdrop-blur-sm z-10">
+                                <i data-lucide="cpu" class="text-blue-500 w-10 h-10"></i>
+                                <div
+                                    class="absolute -top-2 -right-2 w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-sm">
+                                    4</div>
+                            </div>
+                            <h3 class="text-lg font-bold text-campo-gold mb-2 drop-shadow-md uppercase tracking-wide">
+                                Modelagem</h3>
+                            <p
+                                class="text-gray-200 text-xs text-center leading-relaxed px-2 font-medium drop-shadow-sm">
+                                Projeções estatísticas e aplicação de IA para análises mais robustas.
+                            </p>
+                        </div>
+
+                        <!-- Step 5 -->
+                        <div class="flex flex-col items-center group relative">
+                            <div
+                                class="w-24 h-24 bg-gray-900/80 rounded-full flex items-center justify-center border-2 border-green-500/30 group-hover:border-green-500 group-hover:shadow-[0_0_20px_rgba(34,197,94,0.5)] transition-all duration-300 mb-6 backdrop-blur-sm z-10">
+                                <i data-lucide="presentation" class="text-green-400 w-10 h-10"></i>
+                                <div
+                                    class="absolute -top-2 -right-2 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-black font-bold text-sm">
+                                    5</div>
+                            </div>
+                            <h3 class="text-lg font-bold text-campo-gold mb-2 drop-shadow-md uppercase tracking-wide">
+                                Decisão</h3>
+                            <p
+                                class="text-gray-200 text-xs text-center leading-relaxed px-2 font-medium drop-shadow-sm">
+                                Data Storytelling com dashboards interativos e insights visuais que fundamentam a tomada
+                                decisão.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5️⃣ Galeria -->
+            <section id="projetos" class="py-24 bg-campo-dark-light border-y border-white/5">
+                <div class="container mx-auto px-6">
+                    <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                        <div>
+                            <h2 class="text-3xl md:text-4xl font-bold text-white">Desenvolvimentos</h2>
+                            <div class="w-20 h-1 bg-campo-gold mt-4 rounded-full"></div>
+                        </div>
+                        <p class="text-gray-400 mt-4 md:mt-0 max-w-md text-right text-sm">
+                            Ver os dados é entender o jogo além do que os olhos enxergam.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                        <!-- Item 1 -->
+                        <div
+                            class="relative group overflow-hidden rounded-xl aspect-[3/4] shadow-xl border border-white/5">
+                            <img src="https://static.historiadomundo.com.br/2024/06/homens-jogando-futebol-uma-alusao-a-historia-do-esporte-mais-popular-do-mundo.jpg"
+                                alt="Atleta"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100" />
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent flex flex-col justify-end p-6">
+                                <p class="text-campo-gold font-bold text-xs uppercase tracking-wider mb-1">Performance
+                                </p>
+                                <h4 class="text-white font-bold text-lg leading-tight">Atletas e Equipe</h4>
+                            </div>
+                        </div>
+                        <!-- Item 2 -->
+                        <div
+                            class="relative group overflow-hidden rounded-xl aspect-[3/4] shadow-xl border border-white/5">
+                            <img src="https://img.freepik.com/fotos-gratis/jogadores-de-futebol-em-acao-em-estadios-profissionais_654080-1746.jpg?semt=ais_hybrid&w=740&q=80"
+                                alt="Atletas e Competições"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100" />
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent flex flex-col justify-end p-6">
+                                <p class="text-campo-gold font-bold text-xs uppercase tracking-wider mb-1">Scouting</p>
+                                <h4 class="text-white font-bold text-lg leading-tight">Mapeamento e monitoramento</h4>
+                            </div>
+                        </div>
+                        <!-- Item 3 -->
+                        <div
+                            class="relative group overflow-hidden rounded-xl aspect-[3/4] shadow-xl border border-white/5">
+                            <img src="https://us.123rf.com/450wm/olegdudko/olegdudko1911/olegdudko191101351/133683411-jogador-de-futebol-fundo-de-futebol.jpg?ver=6"
+                                alt="Atleta"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100" />
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent flex flex-col justify-end p-6">
+                                <p class="text-campo-gold font-bold text-xs uppercase tracking-wider mb-1">Saúde</p>
+                                <h4 class="text-white font-bold text-lg leading-tight">Fisiologia e Índices Físicos</h4>
+                            </div>
+                        </div>
+                        <!-- Item 4 -->
+                        <div
+                            class="relative group overflow-hidden rounded-xl aspect-[3/4] shadow-xl border border-white/5">
+                            <img src="https://img.freepik.com/fotos-gratis/futebol-em-conceito-de-sucesso-de-gol_1150-5273.jpg?semt=ais_hybrid&w=740&q=80"
+                                alt="Atleta"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100" />
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent flex flex-col justify-end p-6">
+                                <p class="text-campo-gold font-bold text-xs uppercase tracking-wider mb-1">Elenco</p>
+                                <h4 class="text-white font-bold text-lg leading-tight">Gestão e Acompanhamento</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6️⃣ Footer (Rodapé) -->
+            <footer id="contato"
+                class="bg-black text-gray-400 pt-16 pb-8 border-t border-white/5 relative overflow-hidden">
+                <!-- Neural Swarm Background -->
+                <div id="footer-neural-overlay" class="absolute inset-0 w-full h-full pointer-events-none"
+                    style="z-index: 0;"></div>
+
+                <!-- Brain Concept Image (Bottom Right) -->
+                <div class="absolute bottom-0 right-0 w-[500px] h-[400px] pointer-events-none opacity-40 mix-blend-screen"
+                    style="z-index: 1;">
+                    <img src="assets/images/ai_brain_footer.jpg" alt="Campo Analítico Brain"
+                        class="w-full h-full object-contain object-bottom-right mask-image-radial">
+                </div>
+
+                <style>
+                    .mask-image-radial {
+                        -webkit-mask-image: radial-gradient(circle at bottom right, black 40%, transparent 80%);
+                        mask-image: radial-gradient(circle at bottom right, black 40%, transparent 80%);
+                    }
+                </style>
+
+                <div class="container mx-auto px-6 relative z-10">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                        <!-- Marca -->
+                        <div class="col-span-1 md:col-span-1">
+                            <div class="flex items-center gap-2 mb-6">
+                                <div
+                                    class="w-10 h-10 bg-gradient-to-br from-campo-gold to-yellow-600 rounded-lg flex items-center justify-center text-black font-bold text-xl shadow-lg shadow-campo-gold/20">
+                                    CA</div>
+                                <span class="text-2xl font-bold tracking-tight text-white">Campo Analítico</span>
+                            </div>
+                            <p class="text-sm leading-relaxed mb-6 font-light">
+                                Elevando o nível do futebol através da inteligência de dados. A precisão que o seu clube
+                                precisa.
+                            </p>
+                            <div class="flex gap-4">
+                                <a href="#"
+                                    class="w-9 h-9 bg-campo-dark-light rounded-lg flex items-center justify-center hover:bg-campo-green hover:text-white transition-all text-gray-500 border border-white/5">
+                                    <i data-lucide="instagram" class="w-4 h-4"></i>
+                                </a>
+                                <a href="#"
+                                    class="w-9 h-9 bg-campo-dark-light rounded-lg flex items-center justify-center hover:bg-campo-green hover:text-white transition-all text-gray-500 border border-white/5">
+                                    <i data-lucide="linkedin" class="w-4 h-4"></i>
+                                </a>
+                                <a href="#"
+                                    class="w-9 h-9 bg-campo-dark-light rounded-lg flex items-center justify-center hover:bg-campo-green hover:text-white transition-all text-gray-500 border border-white/5">
+                                    <i data-lucide="twitter" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Links -->
+                        <div>
+                            <h4
+                                class="text-lg font-bold mb-6 text-white border-b border-campo-gold/30 pb-2 inline-block">
+                                Navegação</h4>
+                            <ul class="space-y-3 text-sm">
+                                <li><a href="#inicio" class="hover:text-campo-gold transition-colors">Início</a></li>
+                                <li><a href="#servicos" class="hover:text-campo-gold transition-colors">Serviços</a>
+                                </li>
+                                <li><a href="#metodologia"
+                                        class="hover:text-campo-gold transition-colors">Metodologia</a>
+                                </li>
+                                <li><a href="#projetos" class="hover:text-campo-gold transition-colors">Projetos</a>
+                                </li>
+                                <li><a href="#contato" class="hover:text-campo-gold transition-colors">Contato</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Contato -->
+                        <div>
+                            <h4
+                                class="text-lg font-bold mb-6 text-white border-b border-campo-gold/30 pb-2 inline-block">
+                                Contato</h4>
+                            <ul class="space-y-4 text-sm">
+                                <li class="flex items-center gap-3">
+                                    <i data-lucide="mail" class="w-4 h-4 text-campo-gold"></i>
+                                    gabrielcoutinho1989@gmail.com
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <i data-lucide="phone" class="w-4 h-4 text-campo-gold"></i>
+                                    +55 (31) 99593-0687
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <i data-lucide="map-pin" class="w-4 h-4 text-campo-gold"></i>
+                                    Belo Horizonte, Brasil
+                                </li>
+                                <li class="pt-2">
+                                    <a href="sobre_autor.html" target="_blank"
+                                        class="flex items-center gap-3 hover:text-campo-gold transition-colors group">
+                                        <div
+                                            class="w-4 h-4 rounded-full border border-campo-gold/50 flex items-center justify-center group-hover:bg-campo-gold group-hover:border-campo-gold transition-all">
+                                            <i data-lucide="user"
+                                                class="w-2.5 h-2.5 text-campo-gold group-hover:text-black transition-colors"></i>
+                                        </div>
+                                        <span
+                                            class="font-bold text-xs uppercase tracking-wider text-gray-400 group-hover:text-white transition-colors">Sobre
+                                            o Autor</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Newsletter (Novo) -->
+                        <!-- 
+                        <div>
+                            <h4
+                                class="text-lg font-bold mb-6 text-white border-b border-campo-gold/30 pb-2 inline-block">
+                                Newsletter</h4>
+                            <p class="text-xs mb-4">Receba atualizações do mercado da bola e tecnologia.</p>
+                            <div class="flex flex-col gap-2">
+                                <input type="email" placeholder="Seu e-mail profissional"
+                                    class="bg-gray-900 border border-gray-800 rounded px-3 py-2 text-sm focus:border-campo-green outline-none text-white">
+                                <button
+                                    class="bg-campo-green hover:bg-green-700 text-white text-xs font-bold py-2 rounded uppercase tracking-wider transition-colors">Inscrever</button>
+                            </div>
+                        </div>
+                         -->
+                    </div>
+
+                    <div
+                        class="border-t border-gray-900 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-600">
+                        <p>&copy; 2026 Coutinho Analytics. Todos os direitos reservados.</p>
+                        <div class="flex items-center gap-6">
+                            <a href="politica_privacidade.html" class="hover:text-white transition-colors">Política de
+                                Privacidade</a>
+                            <span class="text-gray-800">|</span>
+                            <a href="apresentacao_mapa_navegacao.html" target="_blank"
+                                class="flex items-center gap-1 text-campo-gold hover:text-white transition-colors group"
+                                title="Ver Documentação Visual">
+                                <i data-lucide="map" class="w-3 h-3 group-hover:scale-110 transition-transform"></i>
+                                <span class="uppercase font-bold tracking-wider">Mapa de Bordo</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- MODAL DE LOGIN -->
+    <!-- ========================================== -->
+    <!-- ========================================== -->
+    <!-- MODAL DE LOGIN -->
+    <!-- ========================================== -->
+    <div id="login-modal"
+        class="fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div
+            class="bg-campo-dark-light border border-white/10 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden transform transition-all scale-100">
+            <div class="bg-gradient-to-r from-campo-green to-green-900 p-8 text-center relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-10">
+                    <i data-lucide="shield" class="w-24 h-24 text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white relative z-10">Acesso Restrito</h3>
+                <p class="text-green-100 text-sm mt-1 relative z-10">Área exclusiva para usuários</p>
+            </div>
+            <div class="p-8">
+                <form onsubmit="handleLogin(event)" class="space-y-6">
+                    <div>
+                        <label
+                            class="block text-xs font-bold text-campo-gold uppercase tracking-wider mb-2">Usuário</label>
+                        <input type="text" id="username" required
+                            class="block w-full px-4 py-3 bg-black/30 border border-white/10 rounded-lg focus:outline-none focus:border-campo-gold text-white placeholder-gray-600 transition-colors"
+                            placeholder="Identificação">
+                    </div>
+                    <div>
+                        <label
+                            class="block text-xs font-bold text-campo-gold uppercase tracking-wider mb-2">Senha</label>
+                        <input type="password" id="password" required
+                            class="block w-full px-4 py-3 bg-black/30 border border-white/10 rounded-lg focus:outline-none focus:border-campo-gold text-white placeholder-gray-600 transition-colors"
+                            placeholder="••••••••">
+                    </div>
+                    <div id="login-error"
+                        class="hidden bg-red-900/30 text-red-400 text-sm p-3 rounded-lg border border-red-900/50">
+                        Credenciais inválidas. Tente novamente.
+                    </div>
+                    <div class="flex gap-3 pt-4">
+                        <button type="button" onclick="closeLoginModal()"
+                            class="flex-1 bg-transparent border border-white/20 text-gray-300 py-3 rounded-lg font-semibold hover:bg-white/5 transition-colors">
+                            Cancelar
+                        </button>
+                        <button type="submit"
+                            class="flex-1 bg-gradient-to-r from-campo-gold to-yellow-600 hover:to-yellow-500 text-black py-3 rounded-lg font-bold shadow-lg transition-all transform hover:-translate-y-0.5">
+                            Entrar
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="bg-black/50 p-4 text-center border-t border-white/5">
+                <p class="text-xs text-gray-500 flex items-center justify-center gap-2">
+                    <i data-lucide="lock" class="w-3 h-3"></i> Ambiente Seguro Criptografado
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Landing Specific JS -->
+    <script src="assets/js/landing.js"></script>
+
+    <!-- ClusterIA Animation Engine (Footer) -->
+    <script src="assets/js/modules/cluster_ia.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Start Neural Swarm in Footer Overlay
+            setTimeout(() => {
+                if (window.ClusterIA) {
+                    // Footer Overlay with no specific button attraction
+                    window.ClusterIA.startAnimation('footer-neural-overlay', null);
+                }
+            }, 500);
+        });
+    </script>
+
+    <script>
+        // Check for Supabase Invite/Recovery Hash
+        if (window.location.hash.includes('type=invite') || window.location.hash.includes('type=recovery') || window.location.hash.includes('access_token')) {
+            console.log("Invite/Recovery detected on landing page. Redirecting to Portal...");
+            // Preserve the hash so Supabase can parse it on the next page
+            window.location.href = 'portal.html' + window.location.hash;
+        }
+    </script>
+</body>
+
+</html>

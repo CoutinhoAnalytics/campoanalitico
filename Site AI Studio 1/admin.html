@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Administração - Campo Analítico</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/app.css">
+
+    <!-- Tailwind Config for Custom Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'campo-green': '#4E9258',
+                        'campo-gold': '#D4AF37',
+                        'campo-dark': '#121212',
+                        'campo-dark-light': '#1E1E1E',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body
+    class="bg-campo-dark text-gray-200 min-h-screen flex flex-col premium-bg-gradient selection:bg-campo-gold selection:text-black">
+
+    <!-- Admin Header -->
+    <header
+        class="bg-campo-dark-light/90 backdrop-blur-md shadow-lg border-b border-white/5 py-4 px-6 flex justify-between items-center z-40 sticky top-0">
+        <div class="flex items-center gap-3">
+            <div
+                class="bg-gradient-to-r from-campo-gold to-yellow-600 text-black px-3 py-1 rounded-md font-bold text-xs shadow-md">
+                ADMIN</div>
+            <h2 class="text-xl font-bold text-white tracking-tight">Gestão <span class="text-campo-gold">Campo
+                    Analítico</span></h2>
+        </div>
+        <button onclick="handleLogout()"
+            class="text-gray-400 hover:text-red-400 text-sm flex items-center gap-2 border border-white/10 px-3 py-1.5 rounded-lg hover:bg-white/5 transition-colors">
+            <i data-lucide="log-out" class="w-4 h-4"></i> Sair
+        </button>
+    </header>
+
+    <main class="flex-grow container mx-auto p-6">
+        <!-- Navegação Abas -->
+        <div class="flex gap-6 border-b border-white/10 mb-8">
+            <button onclick="switchAdminTab('users')" id="tab-users-btn"
+                class="pb-3 px-2 text-gray-400 hover:text-campo-gold admin-tab-active transition-all font-medium border-b-2 border-transparent">
+                Gerenciar Usuários
+            </button>
+            <button onclick="switchAdminTab('reports')" id="tab-reports-btn"
+                class="pb-3 px-2 text-gray-400 hover:text-campo-gold transition-all font-medium border-b-2 border-transparent">
+                Gerenciar Relatórios
+            </button>
+        </div>
+
+        <!-- TAB: USUÁRIOS -->
+        <div id="admin-tab-users" class="block animate-fade-in-up">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-white">Usuários Cadastrados</h3>
+                <button onclick="openUserModal()"
+                    class="btn-gold px-5 py-2 rounded-lg flex items-center gap-2 shadow-lg text-sm font-bold">
+                    <i data-lucide="plus" class="w-4 h-4"></i> Novo Usuário
+                </button>
+            </div>
+
+            <div class="bg-campo-dark-light rounded-xl shadow-lg border border-white/5 overflow-hidden">
+                <table class="w-full text-left text-sm text-gray-300">
+                    <thead class="bg-black/20 text-gray-400 border-b border-white/5 uppercase text-xs tracking-wider">
+                        <tr>
+                            <th class="px-6 py-4 font-semibold">Nome</th>
+                            <th class="px-6 py-4 font-semibold">Empresa</th>
+                            <th class="px-6 py-4 font-semibold">Login</th>
+                            <th class="px-6 py-4 font-semibold">Acessos</th>
+                            <th class="px-6 py-4 font-semibold text-right">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-users-list" class="divide-y divide-white/5">
+                        <!-- Lista via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB: RELATÓRIOS -->
+        <div id="admin-tab-reports" class="hidden animate-fade-in-up">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-white">Biblioteca de Relatórios (B.I.)</h3>
+                <button onclick="openReportModal()"
+                    class="btn-gold px-5 py-2 rounded-lg flex items-center gap-2 shadow-lg text-sm font-bold">
+                    <i data-lucide="plus" class="w-4 h-4"></i> Novo Relatório
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="admin-reports-list">
+                <!-- Cards via JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL USUÁRIO -->
+    <div id="admin-user-modal"
+        class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center z-50">
+        <div
+            class="bg-campo-dark-light rounded-xl shadow-2xl border border-white/10 w-full max-w-lg overflow-hidden transform transition-all">
+            <div
+                class="bg-gradient-to-r from-campo-dark to-black text-white px-6 py-4 flex justify-between items-center border-b border-white/5">
+                <h3 id="user-modal-title" class="font-bold text-lg text-campo-gold">Novo Usuário</h3>
+                <button onclick="closeUserModal()" class="text-gray-500 hover:text-white transition-colors"><i
+                        data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="saveUser(event)" class="p-8 space-y-5">
+                <input type="hidden" id="admin-user-id">
+                <div class="grid grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs font-bold text-campo-gold uppercase mb-2">Nome Completo</label>
+                        <input type="text" id="admin-user-name" required
+                            class="input-dark w-full border border-gray-700 rounded-lg p-3 text-sm focus:border-campo-gold outline-none text-white bg-black/40">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-campo-gold uppercase mb-2">Empresa / Clube</label>
+                        <input type="text" id="admin-user-company" required
+                            class="input-dark w-full border border-gray-700 rounded-lg p-3 text-sm focus:border-campo-gold outline-none text-white bg-black/40">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs font-bold text-campo-gold uppercase mb-2">Login (Usuário)</label>
+                        <input type="text" id="admin-user-login" required
+                            class="input-dark w-full border border-gray-700 rounded-lg p-3 text-sm focus:border-campo-gold outline-none text-white bg-black/40">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-campo-gold uppercase mb-2">Senha</label>
+                        <input type="text" id="admin-user-pass" required
+                            class="input-dark w-full border border-gray-700 rounded-lg p-3 text-sm focus:border-campo-gold outline-none text-white bg-black/40">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-campo-gold uppercase mb-2">Função / Cargo</label>
+                    <select id="admin-user-role" required
+                        class="input-dark w-full border border-gray-700 rounded-lg p-3 text-sm focus:border-campo-gold outline-none text-white bg-black/40">
+                        <option value="user">Usuário (Padrão)</option>
+                        <option value="gestor">Gestor (Acesso a Módulos)</option>
+                        <option value="admin">Administrador (Total)</option>
+                    </select>
+                    <p class="text-[10px] text-gray-500 mt-1">
+                        <strong>Usuário:</strong> Apenas visualiza.<br>
+                        <strong>Gestor:</strong> Pode editar relatórios.<br>
+                        <strong>Admin:</strong> Acesso total ao sistema.
+                    </p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-campo-gold uppercase mb-2">Relatórios Permitidos</label>
+                    <div id="admin-report-checklist"
+                        class="border border-gray-700 rounded-lg p-3 max-h-40 overflow-y-auto space-y-2 bg-black/20 custom-scrollbar">
+                        <!-- Checkboxes via JS -->
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-4 border-t border-white/5">
+                    <button type="button" onclick="closeUserModal()"
+                        class="px-5 py-2 border border-gray-600 rounded-lg text-sm text-gray-300 hover:bg-white/5 transition-colors">Cancelar</button>
+                    <button type="submit"
+                        class="px-6 py-2 bg-campo-green text-white rounded-lg text-sm font-bold hover:bg-green-600 shadow-lg transition-colors">Salvar
+                        Usuário</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL RELATÓRIO -->
+    <div id="admin-report-modal"
+        class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center z-50">
+        <div
+            class="bg-campo-dark-light rounded-xl shadow-2xl border border-white/10 w-full max-w-lg overflow-hidden transform transition-all">
+            <div
+                class="bg-gradient-to-r from-campo-dark to-black text-white px-6 py-4 flex justify-between items-center border-b border-white/5">
+                <h3 id="report-modal-title" class="font-bold text-lg text-campo-gold">Novo Relatório</h3>
+                <button onclick="closeReportModal()" class="text-gray-500 hover:text-white transition-colors"><i
+                        data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="saveReport(event)" class="p-8 space-y-5">
+                <input type="hidden" id="admin-report-id">
+
+                <div>
+                    <label class="block text-xs font-bold text-campo-gold uppercase mb-2">Categoria</label>
+                    <select id="admin-report-category"
+                        class="input-dark w-full border border-gray-700 rounded-lg p-3 text-sm focus:border-campo-gold outline-none text-white bg-black/40">
+                        <option value="my_reports">Meus Relatórios (B.I. / Dashboards)</option>
+                        <option value="build_report">Monte o seu Relatório (Módulo Custom)</option>
+                        <option value="ai_cluster">Clusterização e IA</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-campo-gold uppercase mb-2">Título do Relatório</label>
+                    <input type="text" id="admin-report-title" required
+                        class="input-dark w-full border border-gray-700 rounded-lg p-3 text-sm focus:border-campo-gold outline-none text-white bg-black/40">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-campo-gold uppercase mb-2">URL (Embed, Drive,
+                        etc)</label>
+                    <input type="url" id="admin-report-url"
+                        class="input-dark w-full border border-gray-700 rounded-lg p-3 text-sm focus:border-campo-gold outline-none text-white bg-black/40"
+                        placeholder="https://...">
+                    <p class="text-[10px] text-gray-500 mt-2">Para módulos internos como 'Monte o seu Relatório', a URL
+                        pode ser vazia ou simbólica.</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-campo-gold uppercase mb-2">Descrição Curta</label>
+                    <textarea id="admin-report-desc" rows="3"
+                        class="input-dark w-full border border-gray-700 rounded-lg p-3 text-sm focus:border-campo-gold outline-none text-white bg-black/40"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-4 border-t border-white/5">
+                    <button type="button" onclick="closeReportModal()"
+                        class="px-5 py-2 border border-gray-600 rounded-lg text-sm text-gray-300 hover:bg-white/5 transition-colors">Cancelar</button>
+                    <button type="submit"
+                        class="px-6 py-2 bg-campo-green text-white rounded-lg text-sm font-bold hover:bg-green-600 shadow-lg transition-colors">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="assets/js/supabaseClient.js"></script>
+    <script src="assets/js/core/db.js"></script>
+    <script src="assets/js/core/auth.js"></script>
+    <script src="assets/js/modules/admin.js"></script>
+
+
+</body>
+
+</html>

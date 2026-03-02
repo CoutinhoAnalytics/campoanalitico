@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scouting Prime - Inteligência Determinística</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        /* CORE THEME */
+        :root {
+            --gold-primary: #D4AF37;
+            --gold-light: #F8E79B;
+            --gold-dim: rgba(212, 175, 55, 0.1);
+            --bg-dark: #050505;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --border-card: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: #e5e5e5;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 50% 0%, #1a1a1a 0%, #050505 60%),
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+        }
+
+        .font-display {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* GLASSMORPHISM */
+        .glass {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-card);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* GOLD ACCENTS */
+        .gold-text {
+            background: linear-gradient(135deg, #D4AF37 0%, #F8E79B 40%, #B4941F 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gold-border-glow {
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
+        }
+
+        /* ANIMATIONS */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* GRID BACKGROUND */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* SIMULATOR STYLES */
+        .sim-btn.active {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: #D4AF37;
+            color: #fff;
+        }
+
+        .stat-bar-fill {
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .score-circle {
+            transition: stroke-dashoffset 1.5s ease-out;
+        }
+    </style>
+</head>
+
+<body class="selection:bg-[#D4AF37] selection:text-black">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i data-lucide="aperture" class="text-[#D4AF37] w-6 h-6"></i>
+                <span class="font-display font-bold text-lg tracking-wider">CAMPO<span
+                        class="text-[#D4AF37]">ANALÍTICO</span></span>
+            </div>
+            <div class="hidden md:flex items-center gap-6">
+                <a href="portal.html"
+                    class="text-xs font-bold tracking-widest uppercase text-gray-500 hover:text-white transition-colors">
+                    Acessar Portal
+                </a>
+                <a href="https://wa.me/5531995930687?text=Olá! Acessei o portal do Campo Analítico e gostaria de solicitar um contato comercial para conhecer detalhes da plataforma."
+                    target="_blank"
+                    class="flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 hover:border-[#D4AF37] hover:bg-[#D4AF37]/10 transition-all text-xs font-bold tracking-widest uppercase">
+                    <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                    Entre em contato
+                </a>
+            </div>
+        </div>
+        <div class="h-[1px] w-full bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-grid">
+        <!-- Ambient Light -->
+        <div
+            class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-[#D4AF37] opacity-[0.08] blur-[100px] rounded-full pointer-events-none animate-pulse">
+        </div>
+
+        <div class="max-w-6xl mx-auto px-6 text-center relative z-10">
+            <div
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#D4AF37]/30 bg-[#D4AF37]/5 mb-8 reveal">
+                <i data-lucide="sparkles" class="w-3 h-3 text-[#D4AF37]"></i>
+                <span class="text-[#D4AF37] text-xs font-bold tracking-[0.2em] uppercase">Scouting Prime</span>
+            </div>
+
+            <h1 class="text-6xl md:text-8xl lg:text-9xl font-display font-black mb-8 tracking-tighter leading-[0.9] reveal"
+                style="transition-delay: 100ms;">
+                ALTA <br>
+                <span class="gold-text">PERFORMANCE</span>
+            </h1>
+
+            <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto font-light leading-relaxed mb-12 reveal"
+                style="transition-delay: 200ms;">
+                A ferramenta definitiva para criar dossiês técnicos. Centralize suas observações, <strong
+                    class="text-white">visualize dados complexos</strong> e gere relatórios de elite para a tomada de
+                decisão.
+            </p>
+
+            <div class="flex flex-col md:flex-row gap-6 justify-center items-center reveal"
+                style="transition-delay: 300ms;">
+                <button onclick="document.getElementById('simulator').scrollIntoView()"
+                    class="group relative px-8 py-4 bg-[#D4AF37] text-black font-bold text-sm tracking-widest uppercase hover:bg-[#F8E79B] transition-all rounded-sm overflow-hidden">
+                    <span class="relative z-10 flex items-center gap-2">
+                        Ver Recursos
+                        <i data-lucide="arrow-down" class="w-4 h-4 transition-transform group-hover:translate-y-1"></i>
+                    </span>
+                </button>
+                <button
+                    class="hidden px-8 py-4 border border-white/20 hover:border-white text-sm font-bold tracking-widest uppercase transition-all rounded-sm flex items-center gap-2">
+                    <i data-lucide="play-circle" class="w-4 h-4"></i>
+                    Vídeo Demonstração
+                </button>
+            </div>
+        </div>
+
+        <!-- Floating UI Elements Decoration -->
+        <div class="absolute bottom-12 left-12 hidden lg:block animate-float" style="animation-delay: 0s;">
+            <div class="glass p-4 rounded-lg flex items-center gap-4 border-l-2 border-[#D4AF37]">
+                <div>
+                    <div class="text-[10px] text-gray-400 uppercase tracking-wider">Relatório PDF</div>
+                    <div class="text-2xl font-display font-bold text-white">Pronto</div>
+                </div>
+                <div class="h-8 w-[1px] bg-white/10"></div>
+                <i data-lucide="file-check" class="text-green-500 w-5 h-5"></i>
+            </div>
+        </div>
+
+        <div class="absolute top-32 right-12 hidden lg:block animate-float" style="animation-delay: 2s;">
+            <div class="glass p-4 rounded-lg flex items-center gap-4 border-r-2 border-[#D4AF37]">
+                <i data-lucide="database" class="text-blue-500 w-5 h-5"></i>
+                <div class="text-right">
+                    <div class="text-[10px] text-gray-400 uppercase tracking-wider">Banco de Dados</div>
+                    <div class="text-xl font-display font-bold text-white">Centralizado</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- INTERACTIVE SIMULATOR SECTION -->
+    <section id="simulator" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+
+                <!-- Text Content -->
+                <div class="lg:col-span-5 reveal">
+                    <h2 class="text-4xl font-display font-bold mb-6">
+                        <span class="text-[#D4AF37] block text-sm uppercase tracking-widest font-sans mb-3">Construtor
+                            de Relatórios</span>
+                        Seus dados, Nossa visão.
+                    </h2>
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                        Esqueça planilhas desorganizadas. Com o <strong>Scouting Prime</strong>, você insere os dados
+                        técnicos e nós geramos a visualização perfeita instantaneamente.
+
+                        <br><br>
+                        Importe via <span class="text-white font-bold">Excel</span> ou preencha manualmente durante a
+                        partida. O sistema cuida da estética e organização.
+                    </p>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-8 h-8 rounded-full bg-[#D4AF37]/10 flex items-center justify-center text-[#D4AF37] font-bold">
+                                1</div>
+                            <p class="text-sm text-gray-300">Colete dados técnicos e observações táticas.</p>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-8 h-8 rounded-full bg-[#D4AF37]/10 flex items-center justify-center text-[#D4AF37] font-bold">
+                                2</div>
+                            <p class="text-sm text-gray-300">O sistema gera radares e heatmaps visuais.</p>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-8 h-8 rounded-full bg-[#D4AF37]/10 flex items-center justify-center text-[#D4AF37] font-bold">
+                                3</div>
+                            <p class="text-sm text-gray-300">Exporte um dossiê PDF completo para a diretoria.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive App Container -->
+                <div class="lg:col-span-7 reveal">
+                    <div class="glass rounded-2xl p-2 md:p-8 border border-[#D4AF37]/20 relative overflow-hidden">
+                        <!-- Background Glow -->
+                        <div
+                            class="absolute top-0 right-0 w-64 h-64 bg-[#D4AF37] opacity-[0.05] blur-[80px] rounded-full pointer-events-none">
+                        </div>
+
+                        <!-- Selector Header -->
+                        <div
+                            class="flex justify-center gap-2 md:gap-4 mb-10 overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
+                            <button onclick="setSim('zagueiro')" id="btn-zagueiro"
+                                class="sim-btn px-4 py-2 rounded-full border border-white/10 text-xs font-bold uppercase tracking-wider hover:bg-white/5 transition-all text-gray-400 whitespace-nowrap">
+                                Zagueiro</button>
+                            <button onclick="setSim('volante')" id="btn-volante"
+                                class="sim-btn px-4 py-2 rounded-full border border-white/10 text-xs font-bold uppercase tracking-wider hover:bg-white/5 transition-all text-gray-400 whitespace-nowrap">
+                                Volante</button>
+                            <button onclick="setSim('atacante')" id="btn-atacante"
+                                class="sim-btn active px-4 py-2 rounded-full border border-white/10 text-xs font-bold uppercase tracking-wider hover:bg-white/5 transition-all text-gray-400 whitespace-nowrap">
+                                Atacante</button>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <!-- Player Card -->
+                            <div
+                                class="bg-black/40 rounded-xl p-6 border border-white/5 flex flex-col items-center text-center">
+                                <span class="text-[10px] text-gray-500 uppercase tracking-widest mb-2">Visualização
+                                    Gerada</span>
+                                <div
+                                    class="w-24 h-24 rounded-full bg-gradient-to-b from-gray-700 to-black mb-4 flex items-center justify-center border-2 border-[#D4AF37]">
+                                    <i data-lucide="user" class="w-10 h-10 text-gray-500"></i>
+                                </div>
+                                <h3 class="text-xl font-bold font-display text-white">Dossiê do Atleta</h3>
+                                <p class="text-[#D4AF37] text-xs font-bold uppercase tracking-widest mb-6"
+                                    id="sim-role">Perfil Ofensivo</p>
+
+                                <!-- Overall Score Circle -->
+                                <div class="relative w-32 h-32 flex items-center justify-center">
+                                    <svg class="w-full h-full transform -rotate-90">
+                                        <circle cx="64" cy="64" r="60" fill="transparent" stroke="#333"
+                                            stroke-width="6"></circle>
+                                        <circle id="score-circle" cx="64" cy="64" r="60" fill="transparent"
+                                            stroke="#D4AF37" stroke-width="6" stroke-dasharray="377"
+                                            stroke-dashoffset="37"></circle>
+                                    </svg>
+                                    <div class="absolute inset-0 flex items-center justify-center flex-col">
+                                        <span class="text-4xl font-display font-bold text-white"
+                                            id="sim-score">9.0</span>
+                                        <span class="text-[10px] text-gray-500 uppercase">Score</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Metrics List -->
+                            <div class="space-y-6 flex flex-col justify-center">
+                                <!-- Metric 1 -->
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold uppercase mb-1">
+                                        <span id="label-m1">Finalização</span>
+                                        <span id="val-m1" class="text-[#D4AF37]">95</span>
+                                    </div>
+                                    <div class="h-1.5 bg-gray-800 rounded-full overflow-hidden">
+                                        <div id="bar-m1" class="stat-bar-fill h-full bg-[#D4AF37]" style="width: 95%">
+                                        </div>
+                                    </div>
+                                    <div class="text-[10px] text-gray-500 mt-1" id="desc-m1">Dado inserido via
+                                        Importação</div>
+                                </div>
+
+                                <!-- Metric 2 -->
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold uppercase mb-1">
+                                        <span id="label-m2">Drible 1x1</span>
+                                        <span id="val-m2" class="text-[#D4AF37]">88</span>
+                                    </div>
+                                    <div class="h-1.5 bg-gray-800 rounded-full overflow-hidden">
+                                        <div id="bar-m2" class="stat-bar-fill h-full bg-blue-500" style="width: 88%">
+                                        </div>
+                                    </div>
+                                    <div class="text-[10px] text-gray-500 mt-1" id="desc-m2">Dado inserido manualmente
+                                    </div>
+                                </div>
+
+                                <!-- Metric 3 -->
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold uppercase mb-1">
+                                        <span id="label-m3">Defesa</span>
+                                        <span id="val-m3" class="text-[#D4AF37]">42</span>
+                                    </div>
+                                    <div class="h-1.5 bg-gray-800 rounded-full overflow-hidden">
+                                        <div id="bar-m3" class="stat-bar-fill h-full bg-gray-600" style="width: 42%">
+                                        </div>
+                                    </div>
+                                    <div class="text-[10px] text-gray-500 mt-1" id="desc-m3">Dado inserido via
+                                        Importação</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPARATIVE INTELLIGENCE SECTION -->
+    <section class="py-32 bg-black relative overflow-hidden">
+        <div
+            class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-[#D4AF37]/10 via-transparent to-transparent opacity-30">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1 reveal">
+                    <div
+                        class="group relative rounded-2xl overflow-hidden border border-[#D4AF37]/20 shadow-[0_0_50px_rgba(212,175,55,0.1)]">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10">
+                        </div>
+                        <img src="./assets/img/scout_demo/scout_comparison.png" alt="Comparação de Atletas"
+                            class="w-full transform group-hover:scale-105 transition-transform duration-700">
+
+                        <!-- Floating Badge -->
+                        <div
+                            class="absolute bottom-6 left-6 z-20 flex items-center gap-3 bg-black/80 backdrop-blur-md px-4 py-2 rounded-lg border border-white/10">
+                            <i data-lucide="scale" class="text-[#D4AF37] w-5 h-5"></i>
+                            <span class="text-white text-xs font-bold uppercase tracking-wider">Comparador 5x</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-1 lg:order-2 reveal">
+                    <h2 class="text-4xl md:text-5xl font-display font-bold mb-6">
+                        <span class="text-[#D4AF37] block text-sm uppercase tracking-widest font-sans mb-3">Inteligência
+                            Competitiva</span>
+                        A Verdade no <span class="italic text-gray-400">Face-to-Face</span>.
+                    </h2>
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                        Não contrate no escuro. Compare seu alvo com até <strong>5 outros atletas</strong> da sua base
+                        ou de ligas similares simultaneamente.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-4">
+                            <i data-lucide="check-circle-2" class="text-[#D4AF37] w-6 h-6 shrink-0 mt-1"></i>
+                            <div>
+                                <h4 class="text-white font-bold">Radares Sobrepostos</h4>
+                                <p class="text-sm text-gray-500">Visualize instantaneamente quem vence nos duelos
+                                    defensivos ou na criação.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <i data-lucide="check-circle-2" class="text-[#D4AF37] w-6 h-6 shrink-0 mt-1"></i>
+                            <div>
+                                <h4 class="text-white font-bold">Gap Analysis</h4>
+                                <p class="text-sm text-gray-500">Identifique exatamente onde o novo reforço supera o
+                                    titular atual.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEEP DATA SECTION -->
+    <section class="py-32 bg-[#080808] border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-6">
+                    Mergulhe no <span class="text-[#D4AF37]">Deep Data</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">
+                    Mais de <strong>90 métricas individuais</strong> rastreadas. Do "Básico" ao "Avançado", nós cobrimos
+                    cada toque na bola.
+                </p>
+            </div>
+
+            <!-- Dashboard Showcase -->
+            <div class="relative rounded-2xl overflow-hidden border border-[#D4AF37]/20 shadow-2xl reveal mb-24">
+                <img src="./assets/img/scout_demo/scout_report_metrics.png" alt="Relatório Analítico"
+                    class="w-full opacity-90 hover:opacity-100 transition-opacity">
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none">
+                </div>
+                <div class="absolute bottom-8 left-8 right-8 flex justify-between items-end pointer-events-none">
+                    <div>
+                        <h3 class="text-3xl font-display font-bold text-white mb-2">Granularidade Total</h3>
+                        <p class="text-[#D4AF37] uppercase tracking-widest text-sm font-bold">Absolutos & Por 90'</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Metric Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 text-center reveal">
+                <div
+                    class="p-6 rounded-xl bg-white/5 border border-white/5 hover:border-[#D4AF37]/50 transition-colors group">
+                    <div
+                        class="text-3xl font-display font-bold text-white group-hover:text-[#D4AF37] transition-colors mb-2">
+                        90+</div>
+                    <div class="text-xs text-gray-500 uppercase tracking-widest">Métricas Totais</div>
+                </div>
+                <div
+                    class="p-6 rounded-xl bg-white/5 border border-white/5 hover:border-[#D4AF37]/50 transition-colors group">
+                    <div
+                        class="text-3xl font-display font-bold text-white group-hover:text-[#D4AF37] transition-colors mb-2">
+                        P90</div>
+                    <div class="text-xs text-gray-500 uppercase tracking-widest">Normalize por tempo</div>
+                </div>
+                <div
+                    class="p-6 rounded-xl bg-white/5 border border-white/5 hover:border-[#D4AF37]/50 transition-colors group">
+                    <div
+                        class="text-3xl font-display font-bold text-white group-hover:text-[#D4AF37] transition-colors mb-2">
+                        KPIs</div>
+                    <div class="text-xs text-gray-500 uppercase tracking-widest">Indicadores de Elite</div>
+                </div>
+                <div
+                    class="p-6 rounded-xl bg-white/5 border border-white/5 hover:border-[#D4AF37]/50 transition-colors group">
+                    <div
+                        class="text-3xl font-display font-bold text-white group-hover:text-[#D4AF37] transition-colors mb-2">
+                        Traits</div>
+                    <div class="text-xs text-gray-500 uppercase tracking-widest">Estilos de Jogo</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ELITE TRAITS / CONTEXT SECTION -->
+    <section class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <h2 class="text-4xl md:text-5xl font-display font-bold mb-6">
+                        <span class="text-[#D4AF37] block text-sm uppercase tracking-widest font-sans mb-3">Contexto
+                            Tático</span>
+                        Além dos Números.
+                    </h2>
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                        Nosso módulo permite adicionar <strong>análises
+                            qualitativas</strong> profundas e explicar o "porquê" por trás do dado.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="bg-white/5 p-6 rounded-lg border-l-4 border-[#D4AF37]">
+                            <h4 class="text-white font-bold mb-2 flex items-center gap-2">
+                                <i data-lucide="book-open" class="text-[#D4AF37] w-4 h-4"></i>
+                                Glossário Integrado
+                            </h4>
+                            <p class="text-sm text-gray-400">O sistema explica a metodologia do score para a diretoria,
+                                evitando ruídos na comunicação.</p>
+                        </div>
+                        <div class="bg-white/5 p-6 rounded-lg border-l-4 border-blue-500">
+                            <h4 class="text-white font-bold mb-2 flex items-center gap-2">
+                                <i data-lucide="message-square" class="text-blue-500 w-4 h-4"></i>
+                                Observações do Scout
+                            </h4>
+                            <p class="text-sm text-gray-400">Espaço dedicado para sua leitura de jogo. O número diz "o
+                                que", você diz "como".</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal">
+                    <div
+                        class="relative rounded-2xl overflow-hidden border border-[#D4AF37]/20 shadow-[0_0_50px_rgba(212,175,55,0.1)]">
+                        <img src="./assets/img/scout_demo/scout_context_glossary.png" alt="Contexto Tático"
+                            class="w-full">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ECOSYSTEM (Simplified) -->
+    <section class="py-24 bg-black/40 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="glass p-8 rounded-xl hover:-translate-y-2 transition-all duration-300 group reveal">
+                    <div
+                        class="w-16 h-16 mx-auto bg-[#D4AF37]/10 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="file-text" class="w-8 h-8 text-[#D4AF37]"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Exportação PDF</h3>
+                    <p class="text-sm text-gray-400">Dossiês prontos para impressão.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass p-8 rounded-xl hover:-translate-y-2 transition-all duration-300 group reveal">
+                    <div
+                        class="w-16 h-16 mx-auto bg-[#D4AF37] rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="upload" class="w-8 h-8 text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-[#D4AF37]">Importação Excel</h3>
+                    <p class="text-sm text-gray-400">Migre dados legados.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass p-8 rounded-xl hover:-translate-y-2 transition-all duration-300 group reveal">
+                    <div
+                        class="w-16 h-16 mx-auto bg-[#D4AF37]/10 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="share-2" class="w-8 h-8 text-[#D4AF37]"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Compartilhamento</h3>
+                    <p class="text-sm text-gray-400">Distribua para a gestão.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="py-32 text-center px-4 relative overflow-hidden">
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#D4AF37] opacity-[0.05] blur-[120px] rounded-full pointer-events-none">
+        </div>
+
+        <div class="relative z-10 reveal">
+            <h2 class="text-5xl md:text-7xl font-display font-black mb-8 tracking-tighter">
+                PROFISSIONALIZE <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-gray-500 to-white">SUAS ANÁLISES</span>
+            </h2>
+            <p class="text-gray-400 mb-12 max-w-xl mx-auto">
+                Não perca tempo formatando planilhas. Foque na observação e deixe o design conosco.
+            </p>
+            <button
+                onclick="window.open('https://wa.me/5531995930687?text=Olá! Analisei a apresentação do Scouting Prime e desejo agendar uma demonstração técnica para aprofundar nas funcionalidades.', '_blank')"
+                class="px-10 py-5 bg-[#D4AF37] text-black font-bold text-lg tracking-widest uppercase hover:bg-[#F8E79B] transition-all rounded-sm shadow-[0_0_30px_rgba(212,175,55,0.3)] hover:shadow-[0_0_50px_rgba(212,175,55,0.5)]">
+                Agendar Apresentação
+            </button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/5 py-12 bg-black text-center">
+        <div class="mb-6 flex justify-center gap-6">
+            <i data-lucide="instagram"
+                class="w-5 h-5 text-gray-500 hover:text-[#D4AF37] cursor-pointer transition-colors"></i>
+            <i data-lucide="linkedin"
+                class="w-5 h-5 text-gray-500 hover:text-[#D4AF37] cursor-pointer transition-colors"></i>
+            <i data-lucide="globe"
+                class="w-5 h-5 text-gray-500 hover:text-[#D4AF37] cursor-pointer transition-colors"></i>
+        </div>
+        <p class="text-[#D4AF37] font-display font-bold text-xl mb-2 tracking-widest">CAMPO ANALÍTICO</p>
+        <p class="text-gray-600 text-xs">© 2026 Coutinho Analytics - Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // INIT ICONS
+        lucide.createIcons();
+
+        // NAVBAR SCROLL EFFECT
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-black/80', 'backdrop-blur-md', 'shadow-lg');
+            } else {
+                nav.classList.remove('bg-black/80', 'backdrop-blur-md', 'shadow-lg');
+            }
+        });
+
+        // REVEAL ON SCROLL
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // SIMULATOR LOGIC
+        const simData = {
+            atacante: {
+                role: "Perfil Ofensivo",
+                score: 9.0,
+                metrics: [
+                    { label: "Finalização", val: 95, color: "#D4AF37", desc: "Dado inserido via Importação" },
+                    { label: "Drible 1x1", val: 88, color: "#3B82F6", desc: "Dado inserido manualmente" },
+                    { label: "Defesa", val: 42, color: "#4B5563", desc: "Dado inserido via Importação" }
+                ]
+            },
+            zagueiro: {
+                role: "Perfil Defensivo",
+                score: 9.3,
+                metrics: [
+                    { label: "Duelos Aéreos", val: 94, color: "#D4AF37", desc: "Dado inserido via Importação" },
+                    { label: "Desarme", val: 91, color: "#3B82F6", desc: "Dado inserido manualmente" },
+                    { label: "Finalização", val: 35, color: "#4B5563", desc: "Dado irrelevante para posição" }
+                ]
+            },
+            volante: {
+                role: "Perfil Construtor",
+                score: 8.7,
+                metrics: [
+                    { label: "Passes Progressivos", val: 92, color: "#D4AF37", desc: "Dado inserido via Importação" },
+                    { label: "Interceptações", val: 85, color: "#3B82F6", desc: "Dado inserido manualmente" },
+                    { label: "Drible", val: 76, color: "#10B981", desc: "Dado inserido via Importação" }
+                ]
+            }
+        };
+
+        function setSim(role) {
+            // Update Buttons
+            document.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(`btn-${role}`).classList.add('active');
+
+            const data = simData[role];
+
+            // Animate Text Changes
+            const roleEl = document.getElementById('sim-role');
+            roleEl.style.opacity = 0;
+            setTimeout(() => { roleEl.innerText = data.role; roleEl.style.opacity = 1; }, 200);
+
+            // Animate Score
+            const scoreEl = document.getElementById('sim-score');
+            const scoreCircle = document.getElementById('score-circle');
+
+            // Reset stroke
+            const circumference = 2 * Math.PI * 60; // r=60
+            const offset = circumference - ((data.score / 10) * circumference);
+
+            scoreCircle.style.strokeDashoffset = circumference; // reset to 0
+            setTimeout(() => { scoreCircle.style.strokeDashoffset = offset; }, 100);
+
+            scoreEl.innerText = data.score;
+
+            // Update Metrics
+            for (let i = 1; i <= 3; i++) {
+                const m = data.metrics[i - 1];
+                document.getElementById(`label-m${i}`).innerText = m.label;
+                const valEl = document.getElementById(`val-m${i}`);
+                valEl.innerText = m.val;
+
+                const barEl = document.getElementById(`bar-m${i}`);
+                barEl.style.width = '0%';
+                barEl.style.backgroundColor = m.color;
+                setTimeout(() => { barEl.style.width = `${m.val}%`; }, 100);
+
+                document.getElementById(`desc-m${i}`).innerText = m.desc;
+            }
+        }
+    </script>
+</body>
+
+</html>

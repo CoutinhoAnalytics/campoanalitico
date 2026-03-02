@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa de Navegação - Campo Analítico</title>
+
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Mermaid JS for Diagrams -->
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#eab308',
+                primaryTextColor: '#000',
+                primaryBorderColor: '#ca8a04',
+                lineColor: '#374151',
+                secondaryColor: '#fef9c3',
+                tertiaryColor: '#fff',
+                fontFamily: 'Outfit'
+            },
+            flowchart: {
+                useMaxWidth: false,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .mermaid svg {
+            max-width: none !important;
+            width: 100% !important;
+            height: auto !important;
+        }
+
+        .print-break {
+            page-break-before: always;
+        }
+
+        @media print {
+            .no-print {
+                display: none;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            .shadow-2xl {
+                box-shadow: none;
+            }
+
+            .bg-gray-50 {
+                background-color: white;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 text-gray-800 min-h-screen py-8 px-4 md:px-10">
+
+    <!-- Main Container -->
+    <div class="max-w-[1600px] mx-auto bg-white p-10 md:p-16 shadow-2xl rounded-2xl border border-gray-200">
+
+        <!-- Header -->
+        <header class="border-b border-gray-200 pb-8 mb-10 text-center relative">
+            <div class="absolute top-0 right-0 hidden md:block">
+                <span
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-bold uppercase tracking-wider">
+                    <i data-lucide="file-check" class="w-4 h-4"></i> Documentação Técnica
+                </span>
+            </div>
+
+            <div
+                class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-2xl shadow-xl mb-6 text-white font-bold text-3xl transform hover:scale-105 transition-transform duration-300 gap-2">
+                <span>CA</span>
+            </div>
+            <h1 class="text-5xl font-bold text-gray-900 mb-3 tracking-tight">Mapa de Navegação Completo</h1>
+            <p class="text-xl text-gray-400 uppercase tracking-widest font-medium">Campo Analítico - Ecossistema de
+                Módulos</p>
+        </header>
+
+        <!-- Intro Alert -->
+        <section class="mb-16 max-w-5xl mx-auto">
+            <div
+                class="bg-yellow-50 border-l-8 border-yellow-500 p-6 rounded-r-xl shadow-sm flex flex-col md:flex-row gap-6 items-center md:items-start text-center md:text-left">
+                <div class="text-yellow-600 bg-yellow-100 p-3 rounded-full"><i data-lucide="info" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-yellow-800 text-lg mb-1">Guia de Referência</h3>
+                    <p class="text-yellow-800/80 leading-relaxed max-w-2xl">
+                        Este documento detalha todos os módulos funcionais da plataforma: <strong>B.I. (Meus
+                            Relatórios)</strong>, <strong>Scouting (Monte o seu Relatório)</strong>, <strong>IA</strong>
+                        e <strong>Análise de Adversário</strong>. Use o diagrama visual e os cards abaixo para entender
+                        o fluxo e os recursos disponíveis.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Visual Flowchart -->
+        <section class="mb-16 print-break">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-3xl font-bold text-gray-900 flex items-center gap-4">
+                    <span
+                        class="bg-gray-900 text-white w-10 h-10 rounded-full flex items-center justify-center text-lg font-bold shadow-lg">1</span>
+                    Fluxo Visual Sistêmico
+                </h2>
+                <span class="text-sm text-gray-400 italic hidden md:block">Fluxograma gerado by Coutinho Analytics
+                </span>
+            </div>
+
+            <div class="bg-gray-50 p-8 rounded-2xl border border-gray-200 shadow-inner overflow-x-auto">
+                <div class="mermaid flex justify-center min-w-[1000px]">
+                    graph TD
+                    %% Styles
+                    classDef default fill:#fff,stroke:#cbd5e1,stroke-width:1px,color:#334155,rx:5,ry:5;
+                    classDef dark fill:#1f2937,stroke:#111827,stroke-width:2px,color:#fff,font-weight:bold,rx:10,ry:10;
+                    classDef highlight fill:#fef08a,stroke:#eab308,stroke-width:2px,color:#854d0e,font-weight:bold;
+                    classDef bi fill:#dbeafe,stroke:#3b82f6,stroke-width:2px,color:#1e40af,font-weight:bold;
+                    classDef scout fill:#dcfce7,stroke:#22c55e,stroke-width:2px,color:#14532d,font-weight:bold;
+                    classDef ai fill:#f3e8ff,stroke:#a855f7,stroke-width:2px,color:#581c87,font-weight:bold;
+                    classDef subitem fill:#f8fafc,stroke:#e2e8f0,stroke-width:1px,color:#475569,stroke-dasharray: 5 5;
+
+                    %% Nodes
+                    Login("Login / Auth"):::dark --> Home("Portal Home"):::dark
+
+                    subgraph "Módulos Principais"
+                    direction TB
+                    Home --> MyReports("Meus Relatórios"):::bi
+                    Home --> BuildReport("Scouting Prime"):::scout
+                    Home --> AI("IA & Clusterização"):::ai
+                    Home --> Opponent{{"Análise Adversário"}}:::highlight
+                    end
+
+                    subgraph "Detalhe: B.I. & Reports"
+                    direction LR
+                    MyReports --> PowerBI("Dashboards Power BI"):::subitem
+                    MyReports --> Mirror("Centralização de Relatórios"):::subitem
+                    end
+
+                    subgraph "Detalhe: Editor de Scout"
+                    direction LR
+                    BuildReport --> Form[("Formulário de Entrada")]:::subitem
+                    Form --> DB[("Salvar (DB)")]:::subitem
+                    DB --> Preview("Visualizar Card"):::subitem
+                    Preview --> Export("Exportar"):::subitem
+                    end
+
+                    subgraph "Detalhe: IA"
+                    AI --> Cluster("Algoritmo de Mapeamento HDBSCAN e Similaridade"):::subitem
+                    end
+
+                    subgraph "Detalhe: Adversário"
+                    direction TB
+                    Opponent --> TeamList("Lista de Equipes"):::default
+                    TeamList -->|Selecionar| TeamDash("Dashboard da Equipe"):::highlight
+                    TeamList -->|"Visão Geral"| GlobalDash("Global Dashboard"):::highlight
+
+                    TeamDash --> TeamFeatures("Gráficos, Elenco, KPIs, compartilhamento"):::subitem
+                    GlobalDash --> GlobalFeatures("Comparativo, Médias, compartilhamento"):::subitem
+                    end
+
+                    %% Link Styling
+                    linkStyle default stroke:#94a3b8,stroke-width:2px;
+                </div>
+            </div>
+        </section>
+
+        <hr class="border-gray-200 my-16">
+
+        <!-- Section 2: Module Deep Dive -->
+        <section class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold text-gray-900 mb-12 flex items-center gap-4">
+                <span
+                    class="bg-gray-900 text-white w-10 h-10 rounded-full flex items-center justify-center text-lg font-bold shadow-lg">2</span>
+                Detalhamento Visual e Funcional
+            </h2>
+
+            <div class="grid grid-cols-1 gap-16">
+
+                <!-- MODULE 0: PORTAL DE ACESSO (LANDING & AUTH) -->
+                <div
+                    class="border border-gray-200 rounded-3xl overflow-hidden shadow-xl bg-white flex flex-col md:flex-row hover:shadow-2xl transition-shadow duration-300">
+                    <!-- Image Preview Area -->
+                    <div class="md:w-5/12 relative h-64 md:h-auto overflow-hidden group">
+                        <img src="assets/img/admin_panel_preview.png"
+                            class="w-full h-full object-cover object-left-top transition-transform duration-700 group-hover:scale-105"
+                            alt="Portal de Acesso - Painel Administrativo">
+
+                        <!-- Default: Clear View with Bottom Gradient for Text -->
+                        <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/90 to-transparent">
+                        </div>
+
+                        <!-- Hover: Overlay with Icon -->
+                        <div
+                            class="absolute inset-0 bg-gray-900/60 backdrop-blur-[2px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <i data-lucide="key-round" class="w-16 h-16 text-white drop-shadow-2xl"></i>
+                        </div>
+
+                        <div class="absolute bottom-4 left-4 text-white z-10">
+                            <h3 class="text-2xl font-bold shadow-black drop-shadow-lg">Portal de Acesso</h3>
+                            <p class="text-sm text-gray-300 font-medium">Segurança & Gestão de Equipes</p>
+                        </div>
+                    </div>
+
+                    <!-- Content Area -->
+                    <div class="md:w-7/12 p-8 md:p-10 flex flex-col justify-center bg-gray-50/50">
+                        <div class="mb-4">
+                            <p class="text-gray-600 leading-relaxed mb-4 text-sm">
+                                A porta de entrada para a plataforma Campo Analítico foi desenhada preservando os mais
+                                altos
+                                padrões de <strong>Segurança e Privacidade</strong>.
+                                Além da autenticação robusta, o sistema permite a <strong>Criação de Equipes</strong>
+                                para
+                                compartilhamento granular de conteúdo, garantindo que a inteligência flua apenas entre
+                                os
+                                membros autorizados do seu clube ou departamento.
+                            </p>
+                        </div>
+                        <div class="mb-6">
+                            <h4
+                                class="font-bold text-gray-900 text-sm mb-3 flex items-center gap-2 uppercase tracking-wide">
+                                <i data-lucide="shield" class="w-4 h-4 text-gray-700"></i>
+                                Recursos Integrados
+                            </h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-white p-3 rounded-lg border border-gray-200 shadow-sm">
+                                    <strong class="block text-gray-800 text-sm mb-1 flex items-center gap-2">
+                                        <i data-lucide="users" class="w-3 h-3 text-blue-500"></i> Gestão de Times
+                                    </strong>
+                                    <p class="text-xs text-gray-500">Crie grupos de trabalho e compartilhe relatórios
+                                        automaticamente.</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200 shadow-sm">
+                                    <strong class="block text-gray-800 text-sm mb-1 flex items-center gap-2">
+                                        <i data-lucide="lock" class="w-3 h-3 text-red-500"></i> Segurança Total
+                                    </strong>
+                                    <p class="text-xs text-gray-500">Controle de acesso baseado em função (RBAC) e LGPD.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODULE 1: MEUS RELATÓRIOS (BI) -->
+                <div
+                    class="border border-gray-200 rounded-3xl overflow-hidden shadow-xl bg-white flex flex-col md:flex-row hover:shadow-2xl transition-shadow duration-300">
+                    <!-- Image Preview Area -->
+                    <div class="md:w-5/12 relative h-64 md:h-auto overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            alt="Meus Relatórios">
+                        <div
+                            class="absolute inset-0 bg-blue-900/60 backdrop-blur-[2px] flex items-center justify-center">
+                            <i data-lucide="bar-chart-big" class="w-16 h-16 text-white drop-shadow-2xl"></i>
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-2xl font-bold shadow-black drop-shadow-lg">Meus Relatórios</h3>
+                            <p class="text-sm text-blue-100 font-medium">B.I. & Analytics</p>
+                        </div>
+                    </div>
+
+                    <!-- Content Area -->
+                    <div class="md:w-7/12 p-8 md:p-10 flex flex-col justify-center">
+                        <div class="mb-4">
+                            <p class="text-gray-600 leading-relaxed mb-4 text-sm">
+                                Centralize toda a inteligência do clube em um único lugar. Este módulo conecta-se
+                                diretamente aos <strong>Dashboards do Power BI</strong>, oferecendo uma visão executiva
+                                e tática sem sair do portal. Além disso, através do "Espelho de Adversários", você
+                                acessa rapidamente os relatórios técnicos das equipes que enfrentará, garantindo
+                                preparação antecipada e baseada em dados.
+                            </p>
+                        </div>
+                        <div class="mb-6">
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-blue-50 p-3 rounded-lg border border-blue-100">
+                                    <strong class="block text-blue-800 text-sm mb-1">Relação Executiva</strong>
+                                    <p class="text-xs text-blue-600">Monitoramento de mercado e KPIs de gestão.</p>
+                                </div>
+                                <div class="bg-blue-50 p-3 rounded-lg border border-blue-100">
+                                    <strong class="block text-blue-800 text-sm mb-1">Scout Cruzado</strong>
+                                    <p class="text-xs text-blue-600">Visualização imediata de análises de adversários.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="border-t border-blue-100 pt-4 mt-6">
+                            <a href="apresentacao_meus_relatorios.html" target="_blank"
+                                class="inline-flex items-center gap-2 text-white bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg text-sm font-bold transition-colors shadow-md hover:shadow-lg w-full justify-center md:w-auto">
+                                <i data-lucide="presentation" class="w-4 h-4"></i>
+                                Ver Apresentação do Produto
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODULE 2: MONTE O SEU RELATÓRIO (SCOUTING) -->
+                <div
+                    class="border border-gray-200 rounded-3xl overflow-hidden shadow-xl bg-white flex flex-col md:flex-row hover:shadow-2xl transition-shadow duration-300">
+                    <!-- Image Preview Area -->
+                    <div class="md:w-5/12 relative h-64 md:h-auto overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            alt="Scouting">
+                        <div
+                            class="absolute inset-0 bg-green-900/60 backdrop-blur-[2px] flex items-center justify-center">
+                            <i data-lucide="pen-tool" class="w-16 h-16 text-white drop-shadow-2xl"></i>
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-2xl font-bold shadow-black drop-shadow-lg">Scouting</h3>
+                            <p class="text-sm text-green-100 font-medium">Scouting Personalizável</p>
+                        </div>
+                    </div>
+
+                    <!-- Content Area -->
+                    <div class="md:w-7/12 p-8 md:p-10">
+                        <div class="mb-4">
+                            <p class="text-gray-600 leading-relaxed mb-4 text-sm">
+                                Ferramenta completa para a criação de Scouts Técnicos detalhados. Cadastre atletas com
+                                mais de <strong>100 métricas disponíveis</strong>, organizadas em categorias como
+                                Físico, Ataque, Defesa e Construção. Todo o banco de dados é salvo localmente para
+                                segurança e facilidade de acesso, permitindo a geração de Cards Visuais instantâneos ou
+                                a exportação dos dados brutos para planilhas.
+                            </p>
+                        </div>
+                        <h4
+                            class="font-bold text-gray-900 mb-4 border-b pb-2 flex items-center gap-2 text-sm uppercase tracking-wide">
+                            <i data-lucide="database" class="w-4 h-4 text-green-500"></i>
+                            Estrutura de Dados
+                        </h4>
+                        <div class="grid grid-cols-2 gap-4 text-sm text-gray-600 mb-6">
+                            <div class="space-y-1">
+                                <strong
+                                    class="block text-gray-900 text-xs uppercase tracking-wider">Identificação</strong>
+                                <span class="block text-xs bg-gray-50 p-2 rounded border">Perfil completo do
+                                    atleta</span>
+                            </div>
+                            <div class="space-y-1">
+                                <strong class="block text-gray-900 text-xs uppercase tracking-wider">Métricas de
+                                    Jogo</strong>
+                                <span class="block text-xs bg-gray-50 p-2 rounded border">Gols, Assistências, xG,
+                                    Passes, Desarmes e muito mais...</span>
+                            </div>
+
+                            <div class="space-y-1">
+                                <strong class="block text-gray-900 text-xs uppercase tracking-wider">Exportação</strong>
+                                <span class="block text-xs bg-gray-50 p-2 rounded border">Geração de CSV ou PDF</span>
+                            </div>
+                        </div>
+                        <div class="border-t border-green-100 pt-4 mt-6">
+                            <a href="apresentacao_scouting_prime.html" target="_blank"
+                                class="inline-flex items-center gap-2 text-white bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg text-sm font-bold transition-colors shadow-md hover:shadow-lg w-full justify-center md:w-auto">
+                                <i data-lucide="presentation" class="w-4 h-4"></i>
+                                Ver Apresentação do Produto
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODULE 3: IA & CLUSTERIZAÇÃO -->
+                <div
+                    class="border border-gray-200 rounded-3xl overflow-hidden shadow-xl bg-white flex flex-col md:flex-row hover:shadow-2xl transition-shadow duration-300">
+                    <!-- Image Preview Area -->
+                    <div class="md:w-5/12 relative h-64 md:h-auto overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=2070&auto=format&fit=crop"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            alt="IA">
+                        <div
+                            class="absolute inset-0 bg-purple-900/60 backdrop-blur-[2px] flex items-center justify-center">
+                            <i data-lucide="brain-circuit" class="w-16 h-16 text-white drop-shadow-2xl"></i>
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-2xl font-bold shadow-black drop-shadow-lg">Clusterização e IA</h3>
+                            <p class="text-sm text-purple-100 font-medium">Data Science</p>
+                        </div>
+                    </div>
+
+                    <!-- Content Area -->
+                    <div class="md:w-7/12 p-8 md:p-10 flex flex-col justify-center bg-purple-50/30">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="bg-purple-100 p-3 rounded-xl">
+                                <i data-lucide="scatter-chart" class="w-6 h-6 text-purple-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-lg mb-2">Mapeamento de Similaridade</h4>
+                                <p class="text-gray-600 text-sm leading-relaxed mb-3">
+                                    Utilize o poder da Inteligência Artificial para encontrar reforços no mercado.
+                                    Nossos algoritmos de Clusterização analisam milhares de pontos de dados para
+                                    identificar <strong>atletas matematicamente similares</strong> aos seus alvos ou
+                                    referências, otimizando o processo de scouting e reduzindo riscos de contratação.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-t border-purple-100 pt-4 mt-2">
+                        <div class="flex flex-col gap-2">
+                            <a href="https://drive.google.com/file/d/14laJ4cvSvVhyrDlv1bpDLq_8LKN1qiOw/preview"
+                                target="_blank"
+                                class="inline-flex items-center gap-2 text-white bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-lg text-sm font-bold transition-colors shadow-md hover:shadow-lg justify-center md:justify-start">
+                                <i data-lucide="file-text" class="w-4 h-4"></i>
+                                Ver exemplo de relatório
+                            </a>
+                            <a href="apresentacao_cluster_similaridade.html" target="_blank"
+                                class="inline-flex items-center gap-2 text-purple-700 bg-purple-100 hover:bg-purple-200 border border-purple-200 px-4 py-2 rounded-lg text-sm font-bold transition-colors shadow-sm hover:shadow-md justify-center md:justify-start">
+                                <i data-lucide="presentation" class="w-4 h-4"></i>
+                                Ver Apresentação do Produto
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODULE 4: ANÁLISE ADVERSÁRIO -->
+            <div
+                class="mt-16 border border-gray-200 rounded-3xl overflow-hidden shadow-xl bg-white flex flex-col md:flex-row hover:shadow-2xl transition-shadow duration-300">
+                <!-- Image Preview Area -->
+                <div class="md:w-5/12 relative h-64 md:h-auto overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?q=80&w=2070&auto=format&fit=crop"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        alt="Adversário">
+                    <div class="absolute inset-0 bg-yellow-900/60 backdrop-blur-[2px] flex items-center justify-center">
+                        <i data-lucide="swords" class="w-16 h-16 text-white drop-shadow-2xl"></i>
+                    </div>
+                    <div class="absolute bottom-4 left-4 text-white">
+                        <h3 class="text-2xl font-bold shadow-black drop-shadow-lg">Análise Adversário</h3>
+                        <p class="text-sm text-yellow-100 font-medium">Scout de Equipes</p>
+                    </div>
+                </div>
+
+                <!-- Content Area -->
+                <div class="md:w-7/12 p-8 md:p-10 bg-yellow-50/30">
+                    <div class="mb-4">
+                        <p class="text-gray-600 leading-relaxed mb-4 text-sm">
+                            O hub central para análise pré-jogo. Carregue o elenco do adversário e tenha acesso
+                            imediato a <strong>12 visualizações gráficas interativas</strong>. Compare a
+                            eficácia de
+                            jogadores por posição, analise a média de idade e altura do time, e alterne entre
+                            métricas absolutas ou médias por 90 minutos para entender as reais ameaças do
+                            oponente.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h4
+                                class="font-bold text-gray-900 mb-3 flex items-center gap-2 text-sm uppercase tracking-wide">
+                                <i data-lucide="layout-dashboard" class="w-4 h-4 text-emerald-600"></i>
+                                Team Dashboard
+                            </h4>
+                            <ul class="text-sm text-gray-600 space-y-2">
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
+                                        class="w-3 h-3 text-emerald-500"></i> Gráficos de Radar e Barra</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
+                                        class="w-3 h-3 text-emerald-500"></i> Filtros de Posição Dinâmicos</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
+                                        class="w-3 h-3 text-emerald-500"></i> Importação via Excel com
+                                    Visualizador
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4
+                                class="font-bold text-gray-900 mb-3 flex items-center gap-2 text-sm uppercase tracking-wide">
+                                <i data-lucide="globe" class="w-4 h-4 text-blue-600"></i>
+                                Global Dashboard
+                            </h4>
+                            <ul class="text-sm text-gray-600 space-y-2">
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
+                                        class="w-3 h-3 text-blue-500"></i> Visão de Campeonato</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
+                                        class="w-3 h-3 text-blue-500"></i> Comparativo entre Elencos</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
+                                        class="w-3 h-3 text-blue-500"></i> Análise de Métricas Coletivas</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="border-t border-yellow-100 pt-4 mt-6">
+                        <a href="apresentacao_adversario.html" target="_blank"
+                            class="inline-flex items-center gap-2 text-white bg-yellow-600 hover:bg-yellow-700 px-4 py-2 rounded-lg text-sm font-bold transition-colors shadow-md hover:shadow-lg w-full justify-center md:w-auto">
+                            <i data-lucide="presentation" class="w-4 h-4"></i>
+                            Ver Apresentação do Produto
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- Template Download Section -->
+                <div class="mt-8 pt-6 border-t border-yellow-200">
+                    <h4 class="font-bold text-gray-900 mb-2 flex items-center gap-2 text-sm uppercase tracking-wide">
+                        <i data-lucide="file-spreadsheet" class="w-4 h-4 text-yellow-600"></i>
+                        Modelo de Importação & Visualizador
+                    </h4>
+                    <p class="text-xs text-gray-600 mb-4">
+                        Utilize o novo <strong>Visualizador de Modelo</strong> dentro do dashboard para conferir
+                        as
+                        colunas esperadas antes de baixar.
+                        O sistema valida automaticamente a estrutura do arquivo.
+                    </p>
+                    <div class="flex gap-2">
+                        <a href="./assets/modelo_adversario.xlsx" download="modelo_adversario.xlsx"
+                            class="inline-flex items-center gap-2 bg-white border border-yellow-300 text-yellow-700 hover:bg-yellow-50 px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-sm hover:shadow">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            Baixar Modelo Excel (.xlsx)
+                        </a>
+                        <span
+                            class="inline-flex items-center gap-2 bg-yellow-100 border border-yellow-200 text-yellow-800 px-4 py-2 rounded-lg text-sm font-medium">
+                            <i data-lucide="table-2" class="w-4 h-4"></i>
+                            Disponível no Portal
+                        </span>
+                    </div>
+                </div>
+            </div>
+    </div>
+    </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-20 pt-10 border-t border-gray-200 text-center">
+        <div class="flex items-center justify-center gap-2 text-gray-400 mb-4">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+            <span class="text-sm font-semibold tracking-wide">DOCUMENTAÇÃO OFICIAL &copy; 2026</span>
+        </div>
+        <p class="text-xs text-gray-400">Campo Analítico - Sistema de Inteligência de Futebol</p>
+    </footer>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

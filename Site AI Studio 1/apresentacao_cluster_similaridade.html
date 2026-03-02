@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clusterização I.A | Campo Analítico</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --campo-gold: #D4AF37;
+            --campo-black: #050505;
+            --campo-card: #0a0a0a;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--campo-black);
+            color: #e5e5e5;
+            overflow-x: hidden;
+        }
+
+        /* Utilities */
+        .text-gold {
+            color: var(--campo-gold);
+        }
+
+        .bg-gold {
+            background-color: var(--campo-gold);
+        }
+
+        .border-gold {
+            border-color: var(--campo-gold);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #F8E79B 0%, #D4AF37 50%, #8C701B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass-panel {
+            background: rgba(20, 20, 20, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .tech-grid {
+            background-image:
+                linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        /* Animations */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .animate-float {
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Timeline Connector */
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 20px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--campo-gold), transparent);
+            z-index: 0;
+        }
+
+        @media (min-width: 768px) {
+            .timeline-line::before {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Masking for Hero Image Integration */
+        .hero-image-mask {
+            -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 85%);
+            mask-image: radial-gradient(circle at center, black 40%, transparent 85%);
+        }
+    </style>
+</head>
+
+<body class="selection:bg-[#D4AF37] selection:text-black">
+
+    <!-- Global Neural Overlay (Fixed) -->
+    <div id="global-neural-overlay" class="fixed inset-0 w-full h-full pointer-events-none" style="z-index: 0;"></div>
+
+    <!-- NAV -->
+    <nav
+        class="fixed w-full z-50 top-0 bg-black/80 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded bg-[#D4AF37] flex items-center justify-center text-black font-bold">
+                    <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+                </div>
+                <span class="font-bold text-lg tracking-widest text-white">CAMPO<span
+                        class="text-[#D4AF37]">ANALÍTICO</span></span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="portal.html"
+                    class="hidden md:flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-white transition-colors">
+                    Acessar Portal
+                </a>
+                <a href="https://wa.me/5531995930687" target="_blank"
+                    class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#D4AF37] border border-[#D4AF37]/30 px-6 py-2 rounded-full hover:bg-[#D4AF37] hover:text-black transition-all">
+                    <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                    Entre em Contato
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="hero-section" class="relative min-h-screen flex items-center pt-28 overflow-hidden tech-grid">
+        <!-- Background Ambient Light -->
+        <div
+            class="absolute top-0 right-0 w-[900px] h-[900px] bg-[#D4AF37]/5 rounded-full blur-[150px] pointer-events-none">
+        </div>
+        <div
+            class="absolute bottom-0 left-0 w-[700px] h-[700px] bg-blue-900/10 rounded-full blur-[120px] pointer-events-none">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center relative z-10 w-full">
+            <div class="reveal-up z-20">
+                <div
+                    class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#D4AF37] text-[10px] font-bold uppercase tracking-[0.2em] mb-8">
+                    <i data-lucide="sparkles" class="w-3 h-3"></i>
+                    Clusterização e IA
+                </div>
+                <h1 class="text-5xl md:text-7xl font-black leading-[1.1] text-white mb-8 tracking-tight">
+                    FUTEBOL <br>
+                    <span class="gold-gradient-text">DECODIFICADO</span>
+                </h1>
+                <p class="text-lg text-gray-400 max-w-lg leading-relaxed mb-10 border-l-2 border-[#D4AF37] pl-6">
+                    A convergência entre a Ciência de Dados e a intuição esportiva.
+                    Nossa IA transforma caos em clusters, revelando padrões invisíveis a olho nu.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a id="btn-hero-cta" href="#dilema"
+                        class="px-8 py-4 bg-[#D4AF37] text-black font-bold text-sm uppercase tracking-widest hover:bg-white transition-all rounded shadow-[0_0_30px_rgba(212,175,55,0.2)] flex justify-center items-center gap-2 group">
+                        Conhecer a Metodologia
+                        <i data-lucide="arrow-down" class="w-4 h-4 group-hover:translate-y-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="relative reveal-up delay-200 min-h-[500px] flex items-center justify-center">
+                <div class="relative z-10 w-full group hero-image-mask">
+                    <img src="assets/img/ai_brain_concept.png" alt="AI Soccer Brain"
+                        class="w-full h-auto object-contain animate-float transition-transform duration-1000 group-hover:scale-[1.02] opacity-90 mix-blend-screen">
+                </div>
+
+                <!-- Floating Interactive Cards -->
+
+                <!-- 1. PCA (Top Left) -->
+                <div class="absolute top-[5%] -left-[5%] md:top-[10%] md:-left-[10%] z-30 group/card">
+                    <div
+                        class="glass-panel p-3 rounded-xl border-l-2 border-blue-400 cursor-help transition-all duration-300 hover:bg-black/80 hover:scale-105 max-w-[280px]">
+                        <div class="flex items-center gap-2 mb-1">
+                            <div class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></div>
+                            <span class="text-xs font-bold text-blue-400 tracking-widest">PCA</span>
+                        </div>
+                        <div class="text-[10px] md:text-xs text-white font-bold mb-1">Análise de Componentes Principais
+                        </div>
+                        <div
+                            class="h-0 opacity-0 group-hover/card:h-auto group-hover/card:opacity-100 overflow-hidden transition-all duration-500 ease-in-out">
+                            <p class="text-[10px] text-gray-400 leading-relaxed mt-2 border-t border-white/10 pt-2">
+                                Resumo de estatísticas em poucos eixos de performance, criando o indicador "Força PCA"
+                                para visão compacta.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. UMAP (Top Right) -->
+                <div class="absolute top-[5%] -right-[5%] md:top-[10%] md:-right-[5%] z-30 group/card">
+                    <div
+                        class="glass-panel p-3 rounded-xl border-l-2 border-purple-400 cursor-help transition-all duration-300 hover:bg-black/80 hover:scale-105 max-w-[280px]">
+                        <div class="flex items-center gap-2 mb-1">
+                            <div class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></div>
+                            <span class="text-xs font-bold text-purple-400 tracking-widest">UMAP</span>
+                        </div>
+                        <div class="text-[10px] md:text-xs text-white font-bold mb-1">Mapeamento Dimensional</div>
+                        <div
+                            class="h-0 opacity-0 group-hover/card:h-auto group-hover/card:opacity-100 overflow-hidden transition-all duration-500 ease-in-out">
+                            <p class="text-[10px] text-gray-400 leading-relaxed mt-2 border-t border-white/10 pt-2">
+                                Posicionamento visual em 2D onde a proximidade física indica similaridade real de
+                                desempenho.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. HDBSCAN (Bottom Right) -->
+                <div class="absolute bottom-[20%] -right-[5%] md:bottom-[15%] md:-right-[10%] z-30 group/card">
+                    <div
+                        class="glass-panel p-3 rounded-xl border-l-2 border-green-400 cursor-help transition-all duration-300 hover:bg-black/80 hover:scale-105 max-w-[280px]">
+                        <div class="flex items-center gap-2 mb-1">
+                            <div class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
+                            <span class="text-xs font-bold text-green-400 tracking-widest">HDBSCAN</span>
+                        </div>
+                        <div class="text-[10px] md:text-xs text-white font-bold mb-1">Clusterização Inteligente</div>
+                        <div
+                            class="h-0 opacity-0 group-hover/card:h-auto group-hover/card:opacity-100 overflow-hidden transition-all duration-500 ease-in-out">
+                            <p class="text-[10px] text-gray-400 leading-relaxed mt-2 border-t border-white/10 pt-2">
+                                Algoritmo que encontra grupos naturais de atletas (Arquétipos) e identifica outliers sem
+                                forçar divisões.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. SIMILARITY (Bottom Left) -->
+                <div class="absolute bottom-[20%] -left-[5%] md:bottom-[15%] md:-left-[5%] z-30 group/card">
+                    <div
+                        class="glass-panel p-3 rounded-xl border-l-2 border-[#D4AF37] cursor-help transition-all duration-300 hover:bg-black/80 hover:scale-105 max-w-[280px]">
+                        <div class="flex items-center gap-2 mb-1">
+                            <div class="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse"></div>
+                            <span class="text-xs font-bold text-[#D4AF37] tracking-widest">VETOR</span>
+                        </div>
+                        <div class="text-[10px] md:text-xs text-white font-bold mb-1">Cálculo de Similaridade</div>
+                        <div
+                            class="h-0 opacity-0 group-hover/card:h-auto group-hover/card:opacity-100 overflow-hidden transition-all duration-500 ease-in-out">
+                            <p class="text-[10px] text-gray-400 leading-relaxed mt-2 border-t border-white/10 pt-2">
+                                Comparação objetiva matemática para encontrar substitutos ideais baseada na distância no
+                                espaço de dados.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- THE PROBLEM -->
+    <section id="dilema" class="py-32 bg-[#050505] relative z-10 border-t border-white/5">
+        <div class="max-w-4xl mx-auto px-6 text-center reveal-up">
+            <span class="text-[#D4AF37] font-bold text-xs tracking-widest uppercase mb-4 block">O Desafio</span>
+            <h2 class="text-3xl md:text-5xl font-bold mb-8 text-white">Domando o Caos dos Dados</h2>
+            <p class="text-lg text-gray-400 leading-relaxed mb-8">
+                O futebol moderno exige decisões rápidas, precisas e fundamentadas em dados. A complexidade do jogo gera
+                um volume massivo de informações por partida (GPS, dados de eventos, vídeo).
+                Transformar esses dados brutos em conhecimento estratégico é um gargalo para muitos clubes.
+            </p>
+            <div class="bg-[#1a1a1a] p-6 rounded-lg border border-white/5 inline-block text-left relative">
+                <i data-lucide="quote" class="absolute -top-3 -left-3 text-[#D4AF37] fill-[#D4AF37] w-6 h-6"></i>
+                <p class="text-gray-300 italic">"Como identificar um 'jogador inteligente' sem ir além das métricas
+                    óbvias de gols e assistências? A subjetividade humana, embora valiosa, precisa ser complementada por
+                    análise objetiva."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- THE SOLUTION & TECHNICAL MAP -->
+    <section class="py-32 bg-[#080808] relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-start mb-24">
+                <div class="reveal-up">
+                    <span class="text-[#D4AF37] font-bold text-xs tracking-widest uppercase mb-4 block">A Solução</span>
+                    <h2 class="text-4xl font-bold text-white mb-6">Aprendizado Não Supervisionado</h2>
+                    <p class="text-gray-400 leading-relaxed mb-6">
+                        A IA e o Aprendizado Não Supervisionado são aplicados ao scouting e análise de desempenho,
+                        permitindo identificar perfis de atletas de forma inovadora.
+                        Através de algoritmos avançados, somos capazes de processar dados técnicos e táticos, revelando
+                        padrões ocultos e agrupando atletas por suas características intrínsecas, independentemente da
+                        liga.
+                    </p>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="text-green-500 w-5 h-5"></i>
+                            Encontrar laterais com alta capacidade de desarme em ligas menores.
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="text-green-500 w-5 h-5"></i>
+                            Comparar objetivamente a inteligência tática de meias.
+                        </li>
+                    </ul>
+                </div>
+                <div class="grid grid-cols-1 gap-6 reveal-up delay-100">
+                    <!-- Mapa Técnico Cards -->
+                    <div class="glass-panel p-6 rounded-xl hover:border-[#D4AF37]/50 transition-colors group">
+                        <div class="flex items-center gap-4 mb-3">
+                            <div
+                                class="p-2 bg-[#D4AF37]/10 rounded text-[#D4AF37] group-hover:bg-[#D4AF37] group-hover:text-black transition-colors">
+                                <i data-lucide="map" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-bold text-white text-lg">Mapa Técnico Completo</h3>
+                        </div>
+                        <p class="text-xs text-gray-500">Visualização de todos os atletas da liga com perfis e
+                            características únicas para uma busca eficiente.</p>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-xl hover:border-[#D4AF37]/50 transition-colors group">
+                        <div class="flex items-center gap-4 mb-3">
+                            <div
+                                class="p-2 bg-[#D4AF37]/10 rounded text-[#D4AF37] group-hover:bg-[#D4AF37] group-hover:text-black transition-colors">
+                                <i data-lucide="users" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-bold text-white text-lg">Grupos Naturais</h3>
+                        </div>
+                        <p class="text-xs text-gray-500">Jogadores agrupados automaticamente por similaridade técnica,
+                            revelando arquétipos para prospecção.</p>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-xl hover:border-[#D4AF37]/50 transition-colors group">
+                        <div class="flex items-center gap-4 mb-3">
+                            <div
+                                class="p-2 bg-[#D4AF37]/10 rounded text-[#D4AF37] group-hover:bg-[#D4AF37] group-hover:text-black transition-colors">
+                                <i data-lucide="trending-up" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-bold text-white text-lg">Outliers Positivos</h3>
+                        </div>
+                        <p class="text-xs text-gray-500">Identificação de jogadores fora da curva com desempenho
+                            excepcional em métricas chave.</p>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-xl hover:border-[#D4AF37]/50 transition-colors group">
+                        <div class="flex items-center gap-4 mb-3">
+                            <div
+                                class="p-2 bg-[#D4AF37]/10 rounded text-[#D4AF37] group-hover:bg-[#D4AF37] group-hover:text-black transition-colors">
+                                <i data-lucide="git-compare" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-bold text-white text-lg">Similaridade Objetiva</h3>
+                        </div>
+                        <p class="text-xs text-gray-500">Métricas precisas para comparar atletas, encontrar substitutos
+                            ideais ou identificar reforços.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- METHODOLOGY TIMELINE (The Core) -->
+    <section class="py-32 bg-[#050505] relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-24 reveal-up">
+                <span class="text-[#D4AF37] font-bold text-xs tracking-widest uppercase mb-4 block">Processo
+                    Científico</span>
+                <h2 class="text-4xl font-bold text-white">Metodologia Técnica Detalhada</h2>
+            </div>
+
+            <div class="space-y-24 relative timeline-line">
+                <!-- STEP 01 -->
+                <div class="relative pl-12 md:pl-0 md:grid md:grid-cols-2 md:gap-16 items-center reveal-up">
+                    <div class="hidden md:block text-right">
+                        <div
+                            class="text-[#D4AF37] font-mono text-5xl font-bold opacity-20 absolute right-0 top-0 -z-10">
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Padronização de Dados</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Métricas tratadas para comparações justas,
+                            independente de minutos jogados, liga ou contexto do time, removendo vieses.</p>
+                    </div>
+                    <!-- Dot -->
+                    <div
+                        class="absolute left-0 md:left-1/2 top-0 w-4 h-4 rounded-full bg-[#D4AF37] border-4 border-black md:translate-x-[-50%] transform">
+                    </div>
+                    <!-- Visible on Mobile -->
+                    <div class="md:hidden">
+                        <h3 class="text-2xl font-bold text-white mb-2">Padronização de Dados</h3>
+                        <p class="text-gray-400 text-sm">Métricas tratadas para comparações justas, independente de
+                            minutos jogados, liga ou contexto do time.</p>
+                    </div>
+                </div>
+
+                <!-- STEP 02 (PCA) -->
+                <div class="relative pl-12 md:pl-0 md:grid md:grid-cols-2 md:gap-16 items-center reveal-up">
+                    <div class="hidden md:block"></div> <!-- Spacer for Left -->
+                    <div
+                        class="absolute left-0 md:left-1/2 top-0 w-4 h-4 rounded-full bg-[#D4AF37] border-4 border-black md:translate-x-[-50%] transform">
+                    </div>
+
+                    <div class="relative group">
+                        <h3 class="text-2xl font-bold text-white mb-4">Análise PCA</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">Técnica que resume dezenas de estatísticas
+                            em poucos eixos principais (Componentes PCA), preservando a informação essencial.</p>
+                        <img src="assets/img/ai_pca_defensive.jpg"
+                            class="rounded-lg border border-white/10 shadow-2xl hover:scale-105 transition-transform duration-500 w-full md:w-3/4">
+                    </div>
+                </div>
+
+                <!-- STEP 03 (UMAP) -->
+                <div class="relative pl-12 md:pl-0 md:grid md:grid-cols-2 md:gap-16 items-center reveal-up">
+                    <div class="hidden md:block text-right relative group">
+                        <h3 class="text-2xl font-bold text-white mb-4">Mapeamento UMAP</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">Visualização que organiza jogadores por
+                            similaridade real de desempenho em um espaço 2D. Jogadores próximos no mapa têm perfis
+                            semelhantes.</p>
+                        <img src="assets/img/ai_umap_structure.png"
+                            class="rounded-lg border border-white/10 shadow-2xl hover:scale-105 transition-transform duration-500 w-full md:w-3/4 ml-auto">
+                    </div>
+                    <div
+                        class="absolute left-0 md:left-1/2 top-0 w-4 h-4 rounded-full bg-[#D4AF37] border-4 border-black md:translate-x-[-50%] transform">
+                    </div>
+                    <div class="md:hidden">
+                        <h3 class="text-2xl font-bold text-white mb-2">Mapeamento UMAP</h3>
+                        <p class="text-gray-400 text-sm mb-4">Organiza jogadores por similaridade real de desempenho em
+                            um espaço 2D.</p>
+                        <img src="assets/img/ai_umap_structure.png" class="rounded-lg w-full">
+                    </div>
+                </div>
+
+                <!-- STEP 04 (HDBSCAN) -->
+                <div class="relative pl-12 md:pl-0 md:grid md:grid-cols-2 md:gap-16 items-center reveal-up">
+                    <div class="hidden md:block"></div>
+                    <div
+                        class="absolute left-0 md:left-1/2 top-0 w-4 h-4 rounded-full bg-[#D4AF37] border-4 border-black md:translate-x-[-50%] transform">
+                    </div>
+
+                    <div class="relative group">
+                        <h3 class="text-2xl font-bold text-white mb-4">Clusterização HDBSCAN</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">Algoritmo que encontra grupos naturais,
+                            sem forçar divisões artificiais. Identifica arquétipos de jogadores e quem destoa do padrão.
+                        </p>
+                        <img src="assets/img/ai_clusters_main.png"
+                            class="rounded-lg border border-white/10 shadow-2xl hover:scale-105 transition-transform duration-500 w-full md:w-3/4">
+                    </div>
+                </div>
+
+                <!-- STEP 05 & 06 (No Images) -->
+                <div class="relative pl-12 md:pl-0 md:grid md:grid-cols-2 md:gap-16 items-center reveal-up">
+                    <div class="hidden md:block text-right">
+                        <h3 class="text-2xl font-bold text-white mb-4">Similaridade & Indicadores</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Cálculo de distância no espaço UMAP para
+                            scouting direcionado e criação de Indicadores Compostos (Criatividade, Finalização, Pressão)
+                            para leitura rápida.</p>
+                    </div>
+                    <div
+                        class="absolute left-0 md:left-1/2 top-0 w-4 h-4 rounded-full bg-[#D4AF37] border-4 border-black md:translate-x-[-50%] transform">
+                    </div>
+                    <div class="md:hidden">
+                        <h3 class="text-2xl font-bold text-white mb-2">Similaridade & Indicadores</h3>
+                        <p class="text-gray-400 text-sm">Cálculo de distâncias para scouting e criação de indicadores
+                            compostos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DATA DELIVERABLES -->
+    <section class="py-24 bg-[#0a0a0a] border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl font-bold text-white text-center mb-16">O Que Entregamos <span
+                    class="text-[#D4AF37]">.xlsx / .pbix</span></h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                <div
+                    class="bg-black p-4 rounded border border-white/10 hover:border-[#D4AF37] transition-colors text-center">
+                    <i data-lucide="database" class="w-6 h-6 text-[#D4AF37] mx-auto mb-3"></i>
+                    <div class="text-xs font-bold text-gray-300">Dados Técnicos</div>
+                </div>
+                <div
+                    class="bg-black p-4 rounded border border-white/10 hover:border-[#D4AF37] transition-colors text-center">
+                    <i data-lucide="bar-chart-2" class="w-6 h-6 text-[#D4AF37] mx-auto mb-3"></i>
+                    <div class="text-xs font-bold text-gray-300">Componentes PCA</div>
+                </div>
+                <div
+                    class="bg-black p-4 rounded border border-white/10 hover:border-[#D4AF37] transition-colors text-center">
+                    <i data-lucide="map-pin" class="w-6 h-6 text-[#D4AF37] mx-auto mb-3"></i>
+                    <div class="text-xs font-bold text-gray-300">Coordenadas UMAP</div>
+                </div>
+                <div
+                    class="bg-black p-4 rounded border border-white/10 hover:border-[#D4AF37] transition-colors text-center">
+                    <i data-lucide="layers" class="w-6 h-6 text-[#D4AF37] mx-auto mb-3"></i>
+                    <div class="text-xs font-bold text-gray-300">Clusters HDBSCAN</div>
+                </div>
+                <div
+                    class="bg-black p-4 rounded border border-white/10 hover:border-[#D4AF37] transition-colors text-center">
+                    <i data-lucide="crosshair" class="w-6 h-6 text-[#D4AF37] mx-auto mb-3"></i>
+                    <div class="text-xs font-bold text-gray-300">Similaridade</div>
+                </div>
+                <div
+                    class="bg-black p-4 rounded border border-white/10 hover:border-[#D4AF37] transition-colors text-center">
+                    <i data-lucide="contact" class="w-6 h-6 text-[#D4AF37] mx-auto mb-3"></i>
+                    <div class="text-xs font-bold text-gray-300">Perfis Contextuais</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUE & NEXT STEPS -->
+    <section class="py-24 relative bg-gradient-to-b from-black to-[#111]">
+        <div class="max-w-4xl mx-auto px-6">
+            <!-- Strategic Value Grid -->
+            <div class="grid md:grid-cols-3 gap-8 mb-24">
+                <div class="text-center">
+                    <h4 class="text-xl font-bold text-white mb-2">Decisões Embasadas</h4>
+                    <p class="text-xs text-gray-500">Redução de subjetividade e menor risco em contratações milionárias.
+                    </p>
+                </div>
+                <div class="text-center">
+                    <h4 class="text-xl font-bold text-white mb-2">Vantagem Competitiva</h4>
+                    <p class="text-xs text-gray-500">Identificação de talentos subvalorizados em ligas inexploradas.</p>
+                </div>
+                <div class="text-center">
+                    <h4 class="text-xl font-bold text-white mb-2">Integração Humana</h4>
+                    <p class="text-xs text-gray-500">Apoio valioso ao scouting, unindo dados à intuição do expert.</p>
+                </div>
+            </div>
+
+            <div class="text-center border-t border-white/10 pt-16">
+                <h2 class="text-3xl font-bold text-white mb-12">Próximos Passos</h2>
+                <div class="flex flex-col gap-6 md:flex-row justify-between items-start text-left">
+                    <div class="flex-1">
+                        <div class="text-[#D4AF37] font-bold text-4xl mb-2">1.</div>
+                        <h4 class="font-bold text-white">Alinhamento</h4>
+                        <p class="text-xs text-gray-500 mt-1">Coleta de requisitos e definição de indicadores.</p>
+                    </div>
+                    <div class="flex-1">
+                        <div class="text-[#D4AF37] font-bold text-4xl mb-2">2.</div>
+                        <h4 class="font-bold text-white">Integração</h4>
+                        <p class="text-xs text-gray-500 mt-1">Ingestão de dados da liga de interesse na plataforma.</p>
+                    </div>
+                    <div class="flex-1">
+                        <div class="text-[#D4AF37] font-bold text-4xl mb-2">3.</div>
+                        <h4 class="font-bold text-white">Customização</h4>
+                        <p class="text-xs text-gray-500 mt-1">Ajuste fino dos modelos e dashboards Power BI.</p>
+                    </div>
+                    <div class="flex-1">
+                        <div class="text-[#D4AF37] font-bold text-4xl mb-2">4.</div>
+                        <h4 class="font-bold text-white">Suporte</h4>
+                        <p class="text-xs text-gray-500 mt-1">Monitoramento contínuo e atualização dos dados.</p>
+                    </div>
+                </div>
+
+                <div class="mt-20 flex flex-col items-center gap-8">
+                    <a href="https://wa.me/5531995930687?text=Olá! Gostaria de conhecer mais sobre a Plataforma Campo Analítico em especial uma apresentação da Tecnologia de Clusterização e Similaridade utilizando I.A."
+                        target="_blank"
+                        class="inline-flex items-center gap-3 px-10 py-5 bg-[#D4AF37] text-black font-black text-lg uppercase tracking-widest rounded hover:bg-white transition-all transform hover:-translate-y-2 shadow-[0_10px_40px_-10px_rgba(212,175,55,0.4)]">
+                        <i data-lucide="rocket" class="w-6 h-6"></i>
+                        Agendar Apresentação
+                    </a>
+
+                    <!-- Material Digital -->
+                    <a href="https://drive.google.com/file/d/14laJ4cvSvVhyrDlv1bpDLq_8LKN1qiOw/preview?pli=1"
+                        target="_blank"
+                        class="flex items-center gap-3 text-gray-500 hover:text-[#D4AF37] transition-all group border border-white/5 bg-white/5 px-6 py-3 rounded-full hover:bg-[#D4AF37]/10 hover:border-[#D4AF37]/30">
+                        <i data-lucide="book-open" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
+                        <span class="text-sm font-bold tracking-wide">Confira aqui o material completo</span>
+                        <i data-lucide="external-link" class="w-3 h-3 opacity-50"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black border-t border-white/10 py-12 text-center md:text-left">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div>
+                <div class="flex items-center gap-2 justify-center md:justify-start mb-2">
+                    <i data-lucide="brain-circuit" class="text-[#D4AF37] w-5 h-5"></i>
+                    <span class="font-bold text-sm tracking-widest text-white">CAMPO ANALÍTICO</span>
+                </div>
+                <p class="text-xs text-gray-600">Inteligência de Dados aplicada ao Alto Rendimento.</p>
+            </div>
+            <div class="text-gray-600 text-xs">
+                © 2026 Campo Analítico. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Reveal Animation on Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+    </script>
+
+    <!-- ClusterIA Animation Engine -->
+    <script src="assets/js/modules/cluster_ia.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Start Neural Swarm in Global Overlay
+            setTimeout(() => {
+                if (window.ClusterIA) {
+                    // Global Overlay with Hero Button attraction
+                    window.ClusterIA.startAnimation('global-neural-overlay', 'btn-hero-cta');
+                }
+            }, 500);
+        });
+    </script>
+</body>
+
+</html>

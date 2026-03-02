@@ -1,0 +1,327 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;600;700&display=swap');
+
+/* =========================================================
+   CORE STYLES & VARIABLES
+   ========================================================= */
+:root {
+    --color-green: #4E9258;
+    --color-gold: #D4AF37;
+    --color-dark: #121212;
+    --color-dark-lighter: #1E1E1E;
+    --color-text-main: #EAEAEA;
+    --color-text-muted: #A0A0A0;
+}
+
+body {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    /* Mais moderno/editorial */
+    background-color: var(--color-dark);
+    color: var(--color-text-main);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* =========================================================
+   UTILITIES & ANIMATIONS
+   ========================================================= */
+
+/* Gradiente Premium de Fundo */
+.premium-bg-gradient {
+    background: radial-gradient(circle at top right, #1e2820 0%, #121212 60%);
+}
+
+/* Textos Dourados com Gradiente (Opcional para títulos) */
+.text-gradient-gold {
+    background: linear-gradient(135deg, #D4AF37 0%, #F8E79B 50%, #B59325 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0px 2px 10px rgba(212, 175, 55, 0.2);
+}
+
+/* Animações */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* New Animations for Report */
+@keyframes fillUp {
+    from {
+        height: 0%;
+        opacity: 0.5;
+    }
+
+    to {
+        height: var(--target-height);
+        opacity: 1;
+    }
+}
+
+@keyframes fillRight {
+    from {
+        width: 0%;
+    }
+
+    to {
+        width: var(--target-width);
+    }
+}
+
+.animate-fill-up {
+    animation: fillUp 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fill-right {
+    animation: fillRight 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pulseGold {
+    0% {
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(212, 175, 55, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+    }
+}
+
+.animate-pulse-gold {
+    animation: pulseGold 2s infinite;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+    background: rgba(18, 18, 18, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-gold {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(0, 0, 0, 0));
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+/* Typography Overrides */
+.font-serif-display {
+    font-family: 'Times New Roman', Times, serif;
+    /* Fallback, ideally load a better serif */
+}
+
+/* =========================================================
+   COMPONENTS
+   ========================================================= */
+
+/* Cards Premium */
+.premium-card {
+    background-color: rgba(30, 30, 30, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    /* Borda Dourada Sutil */
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.premium-card:hover {
+    border-color: var(--color-gold);
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+    transform: translateY(-4px);
+}
+
+/* Botões Premium */
+.btn-gold {
+    background: linear-gradient(135deg, #D4AF37 0%, #C5A028 100%);
+    color: #000;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.btn-gold:hover {
+    background: linear-gradient(135deg, #F8E79B 0%, #D4AF37 100%);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+    transform: translateY(-2px);
+}
+
+/* Inputs Dark Mode */
+.input-dark {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    transition: all 0.2s;
+}
+
+.input-dark:focus {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--color-green);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(78, 146, 88, 0.2);
+}
+
+/* =========================================================
+   LEGACY / SPECIFIC MODULES
+   ========================================================= */
+.aspect-video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+}
+
+.aspect-video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Admin Tabs */
+.admin-tab-active {
+    border-bottom: 2px solid var(--color-gold);
+    color: var(--color-gold);
+    font-weight: 600;
+}
+
+/* Scouting Form Tabs */
+.form-tab {
+    transition: all 0.3s;
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.05);
+    /* Dark tab background */
+    color: #aaa;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.form-tab:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.form-tab.active {
+    background-color: var(--color-green);
+    color: #ffffff;
+    border-color: var(--color-green);
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(78, 146, 88, 0.3);
+}
+
+/* Print Styles - FIXED for Premium Dark Report (Multipage Support + Dark Theme Fix) */
+@media print {
+    @page {
+        margin: 0;
+        size: auto;
+    }
+
+    body {
+        background-color: #121212 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color: white !important; /* Force text to be white */
+    }
+
+    /* Hide UI elements */
+    body > *:not(#custom-report-module),
+    header,
+    #dashboard-portal-home,
+    #admin-menu-btn,
+    .no-print,
+    .btn-gold,
+    button {
+        display: none !important;
+    }
+
+    /* Ensure Report Module is visible */
+    #custom-report-module,
+    #scouting-preview-view {
+        display: block !important;
+        visibility: visible !important;
+        width: 100% !important;
+        height: auto !important;
+        position: static !important;
+        background-color: #121212 !important;
+        overflow: visible !important;
+    }
+
+    #scouting-report-print-area {
+        visibility: visible !important;
+        display: block !important;
+        position: relative !important; /* Relative to flow correctly */
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        background-color: #121212 !important;
+        color: white !important;
+    }
+
+    /* FORCE ALL PAGES TO BE VISIBLE */
+    .scouting-page-view {
+        display: block !important; /* Override 'hidden' class */
+        opacity: 1 !important; /* Override fade animations */
+        visibility: visible !important;
+        break-before: page; /* Force new page for each section */
+        page-break-before: always;
+        min-height: 100vh; /* Ensure full page height */
+        padding-top: 2rem;
+    }
+
+    /* First page exception for break */
+    #scouting-page-1 {
+        break-before: auto;
+        page-break-before: auto;
+    }
+
+    /* Ensure Charts Prints */
+    canvas {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Force background images/colors */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Custom Scrollbars hide */
+    .custom-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .custom-scrollbar {
+        overflow: visible !important;
+        max-height: none !important;
+    }
+    
+    /* Footer tweak */
+    .bg-black {
+        background-color: #000 !important;
+    }
+}

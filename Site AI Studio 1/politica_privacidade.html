@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidade - Campo Analítico</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'campo-gold': '#D4AF37',
+                        'campo-black': '#050505',
+                        'campo-card': '#121212',
+                    },
+                    fontFamily: {
+                        display: ['Outfit', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'slide-up': 'slideUp 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #000;
+            color: #e5e5e5;
+            font-family: 'Inter', sans-serif;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        h1,
+        h2,
+        h3,
+        .font-display {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen py-10 px-4 md:px-10 selection:bg-[#D4AF37] selection:text-black">
+
+    <!-- Header Navigation -->
+    <nav class="fixed w-full z-40 top-0 left-0 bg-black/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i data-lucide="shield" class="text-[#D4AF37] w-6 h-6"></i>
+                <span class="font-display font-bold text-lg tracking-wider text-white">COUTINHO<span
+                        class="text-[#D4AF37]">ANALYTICS</span></span>
+            </div>
+            <a href="index.html"
+                class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-white transition-colors">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                Home
+            </a>
+        </div>
+    </nav>
+
+    <!-- Document Container -->
+    <div class="max-w-5xl mx-auto glass rounded-3xl overflow-hidden shadow-2xl relative mt-20">
+
+        <!-- Header / Capa -->
+        <header class="relative p-12 md:p-20 overflow-hidden border-b border-white/10">
+            <!-- Decorative Background Elements -->
+            <div
+                class="absolute top-0 right-0 w-96 h-96 bg-[#D4AF37] opacity-[0.05] blur-[100px] rounded-full pointer-events-none">
+            </div>
+
+            <div class="relative z-10 text-center md:text-left">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#D4AF37]/30 bg-[#D4AF37]/5 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse"></span>
+                    <span class="text-[#D4AF37] text-[10px] font-bold tracking-[0.2em] uppercase">Compliance LGPD</span>
+                </div>
+
+                <h1 class="text-5xl md:text-7xl font-black mb-6 tracking-tight text-white leading-tight">
+                    POLÍTICA DE<br />
+                    <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] to-white">PRIVACIDADE</span>
+                </h1>
+
+                <p class="text-gray-400 text-xl max-w-2xl font-light leading-relaxed mb-8">
+                    Transparência absoluta sobre os dados que você insere no Campo Analítico. Sem letras miúdas, sem
+                    rastreadores ocultos.
+                </p>
+
+                <div
+                    class="flex items-center gap-4 text-xs font-mono text-gray-500 uppercase tracking-widest justify-center md:justify-start">
+                    <span>Vigência: 2026</span>
+                    <span class="hidden md:inline">|</span>
+                    <span>Rev. 3.0 (Auditada)</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Body -->
+        <main class="p-12 md:p-20 space-y-16">
+
+            <!-- Section 1: O que coletamos -->
+            <section class="grid md:grid-cols-2 gap-8">
+                <div class="glass p-8 rounded-2xl hover:border-[#D4AF37]/30 transition-all duration-300 group">
+                    <i data-lucide="database"
+                        class="w-8 h-8 text-[#D4AF37] mb-4 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-xl font-bold text-white mb-3">1. O Que Coletamos</h3>
+                    <p class="text-sm text-gray-500 mb-4">Apenas o estritamente necessário para o funcionamento da
+                        ferramenta:</p>
+                    <ul class="space-y-3 text-sm text-gray-400 leading-relaxed">
+                        <li class="flex gap-3"><span class="text-[#D4AF37] font-bold">A.</span>
+                            <span><strong>Identidade:</strong> Seu Nome, E-mail e Empresa (utilizados estritamente para
+                                login).</span></li>
+                        <li class="flex gap-3"><span class="text-[#D4AF37] font-bold">B.</span> <span><strong>Relatórios
+                                    de Scouting:</strong> Os dados técnicos (estatísticas, notas) e imagens (fotos de
+                                atletas/times) que você insere manualmente.</span></li>
+                    </ul>
+                </div>
+
+                <div class="glass p-8 rounded-2xl hover:border-[#D4AF37]/30 transition-all duration-300 group">
+                    <i data-lucide="shield-off"
+                        class="w-8 h-8 text-red-400 mb-4 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-xl font-bold text-white mb-3">2. O Que NÃO Coletamos</h3>
+                    <p class="text-sm text-gray-500 mb-4">Nossa política é de "Dados Mínimos":</p>
+                    <ul class="space-y-3 text-sm text-gray-400 leading-relaxed">
+                        <li class="flex gap-3"><i data-lucide="x" class="w-4 h-4 text-red-500 shrink-0 mt-0.5"></i>
+                            <span><strong>Sem Fingerprinting:</strong> Não rastreamos a "assinatura Digital" do seu
+                                dispositivo.</span></li>
+                        <li class="flex gap-3"><i data-lucide="x" class="w-4 h-4 text-red-500 shrink-0 mt-0.5"></i>
+                            <span><strong>Sem Biometria:</strong> As fotos dos atletas são armazenadas como arquivos
+                                simples, sem escaneamento facial.</span></li>
+                        <li class="flex gap-3"><i data-lucide="x" class="w-4 h-4 text-red-500 shrink-0 mt-0.5"></i>
+                            <span><strong>Sem Rastreamento Externo:</strong> Não vendemos seus dados de navegação para
+                                anunciantes.</span></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section 3: Uso dos Dados -->
+            <section>
+                <div class="flex items-start gap-6 mb-8">
+                    <div class="p-4 bg-[#D4AF37]/10 text-[#D4AF37] rounded-xl border border-[#D4AF37]/20">
+                        <i data-lucide="server-cog" class="w-8 h-8"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-bold text-white mb-2 font-display">3. Finalidade do Uso</h2>
+                        <p class="text-gray-500 font-body">Seus dados existem apenas para servir aos seus relatórios.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="prose max-w-none text-gray-400 font-body leading-relaxed text-lg">
+                    <p>
+                        Todos os dados inseridos no módulo <strong>Scouting Prime</strong> (gols, assistências,
+                        observações táticas) são processados exclusivamente para gerar os PDFs e Dashboards que você
+                        visualiza. Nós não usamos a performance dos seus atletas para "treinar IAs" externas ou criar
+                        benchmarks de mercado sem sua autorização explícita.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Section 4: Cookies -->
+            <section class="bg-black/40 border border-white/5 rounded-2xl p-8">
+                <h2 class="text-2xl font-bold text-white mb-4 flex items-center gap-3">
+                    <i data-lucide="cookie" class="text-[#D4AF37]"></i>
+                    4. Cookies & Sessão
+                </h2>
+                <div class="text-sm text-gray-400 space-y-4">
+                    <p>
+                        O Campo Analítico utiliza <strong>apenas cookies técnicos essenciais</strong> provenientes do
+                        nosso provedor de autenticação (Supabase).
+                    </p>
+                    <div class="flex gap-4 items-center p-4 bg-white/5 rounded-lg border border-white/5">
+                        <span
+                            class="px-2 py-1 bg-green-900/40 text-green-400 border border-green-500/20 rounded text-xs font-bold uppercase">Necessário</span>
+                        <div>
+                            <span class="text-white font-bold block">sb-auth-token</span>
+                            <span class="text-xs">Mantém você logado de forma segura no sistema.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact -->
+            <section class="border-t border-white/10 pt-10">
+                <h2 class="text-xl font-bold text-white mb-6">Dúvidas ou Solicitações (LGPD)</h2>
+                <div class="flex flex-col md:flex-row gap-6">
+                    <a href="mailto:gabrielcoutinho1989@gmail.com"
+                        class="flex-1 glass p-6 rounded-xl flex items-center gap-4 hover:bg-white/5 transition-colors group">
+                        <div
+                            class="w-10 h-10 bg-[#D4AF37] rounded-lg flex items-center justify-center text-black group-hover:scale-110 transition-transform">
+                            <i data-lucide="mail"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-gray-500 uppercase font-bold text-[#D4AF37]">Email DPO</span>
+                            <div class="text-white font-mono text-sm">gabrielcoutinho1989@gmail.com</div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-black/50 border-t border-white/5 p-10 text-center backdrop-blur-md">
+            <p class="text-xs text-gray-600 font-mono">
+                © 2026 Coutinho Analytics. Compliance auditado.
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- SECURITY PROTOCOL POPUP (TOAST) -->
+    <div id="security-toast" class="fixed bottom-8 right-8 z-50 max-w-sm w-full animate-slide-up hidden md:block">
+        <div
+            class="glass border border-[#D4AF37]/30 bg-black/90 p-5 rounded-2xl shadow-[0_0_40px_rgba(0,0,0,0.8)] relative group overflow-hidden">
+            <!-- Glow Effect -->
+            <div
+                class="absolute top-0 right-0 w-24 h-24 bg-[#D4AF37] opacity-10 blur-[40px] group-hover:opacity-20 transition-opacity">
+            </div>
+
+            <div class="flex items-start gap-4 relatie z-10">
+                <div class="p-3 bg-[#D4AF37]/10 rounded-lg text-[#D4AF37]">
+                    <i data-lucide="lock" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold font-display text-lg mb-1 leading-tight">Segurança Nível Bancário
+                    </h4>
+                    <p class="text-gray-400 text-xs mb-4 leading-relaxed">
+                        Conheça os protocolos de criptografia e governança que protegem seu clube.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="documentacao_seguranca.html"
+                            class="flex items-center gap-2 px-4 py-2 bg-[#D4AF37] text-black text-xs font-bold uppercase tracking-wider rounded hover:bg-[#F8E79B] transition-colors shadow-lg shadow-[#D4AF37]/20">
+                            Ler Documentação
+                            <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                        </a>
+                        <button
+                            onclick="document.getElementById('security-toast').classList.add('translate-y-full', 'opacity-0'); setTimeout(() => document.getElementById('security-toast').remove(), 500)"
+                            class="text-gray-500 hover:text-white transition-colors text-xs font-bold uppercase tracking-wider">
+                            Fechar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

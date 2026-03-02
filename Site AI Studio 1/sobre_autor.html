@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre o Autor - Campo Analítico</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A;
+            /* Slate 900 base */
+        }
+
+        /* Premium Palette */
+        .premium-bg-gradient {
+            background: radial-gradient(circle at top right, #1E293B 0%, #0F172A 100%);
+        }
+
+        .text-campo-gold {
+            color: #D4AF37;
+        }
+
+        .bg-campo-gold {
+            background-color: #D4AF37;
+        }
+
+        .border-campo-gold {
+            border-color: #D4AF37;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .reveal-up {
+            animation: revealUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes revealUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-[#0a0a0a] text-gray-200 min-h-screen flex flex-col premium-bg-gradient relative overflow-x-hidden">
+
+    <!-- Header Navigation -->
+    <header class="fixed top-0 w-full z-50 bg-[#0a0a0a]/80 backdrop-blur-md border-b border-white/5 h-20">
+        <div class="max-w-7xl mx-auto px-6 h-full flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 rounded-lg bg-gradient-to-br from-[#D4AF37] to-yellow-600 flex items-center justify-center text-black font-bold shadow-lg shadow-[#D4AF37]/20">
+                    CA
+                </div>
+                <h1 class="text-xl font-bold text-white tracking-widest uppercase">Campo<span
+                        class="text-[#D4AF37]">Analítico</span></h1>
+            </div>
+
+            <a href="portal.html"
+                class="flex items-center gap-2 text-sm font-bold text-gray-400 hover:text-white transition-colors uppercase tracking-wider">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar ao Portal
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-32 pb-20 px-6 relative z-10">
+        <div class="max-w-6xl mx-auto">
+
+            <!-- Intro Header -->
+            <div class="text-center mb-16 reveal-up">
+                <div
+                    class="inline-block px-4 py-1.5 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-bold uppercase tracking-[0.2em] mb-6">
+                    Criador & Fundador
+                </div>
+                <h2 class="text-4xl md:text-5xl font-black text-white tracking-tight mb-4">
+                    GABRIEL COUTINHO
+                </h2>
+                <div
+                    class="w-32 h-1 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent mx-auto rounded-full mb-6">
+                </div>
+                <p class="text-xl text-gray-400 font-light max-w-3xl mx-auto leading-relaxed">
+                    Especialista em Dados | Instrutor CBF Academy | DataViz | Data Science | I.A. Aplicada a Negócios |
+                    Analista Desempenho Futebol Profissional
+                </p>
+            </div>
+
+            <!-- Grid Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+                <!-- Left Column: Photo & Quick Stats -->
+                <div class="lg:col-span-4 flex flex-col gap-8 reveal-up" style="animation-delay: 0.1s;">
+                    <!-- Photo Card -->
+                    <div class="relative group">
+                        <div
+                            class="absolute -inset-1 bg-gradient-to-br from-[#D4AF37] to-transparent rounded-[2rem] opacity-30 group-hover:opacity-50 blur transition-opacity duration-500">
+                        </div>
+                        <div
+                            class="relative rounded-[2rem] overflow-hidden border border-white/10 aspect-[3/4] shadow-2xl">
+                            <img src="assets/images/author_profile.jpg" alt="Gabriel Coutinho"
+                                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+
+                            <div
+                                class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black via-black/80 to-transparent p-6 pt-24">
+                                <div
+                                    class="flex items-center gap-2 text-[#D4AF37] font-bold text-sm uppercase tracking-widest mb-1">
+                                    <i data-lucide="award" class="w-4 h-4"></i> CBF Academy
+                                </div>
+                                <p class="text-white text-lg font-bold">Licença A - Analista</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Side Card: Expertise & Radar -->
+                    <div class="glass-panel p-6 rounded-2xl flex flex-col items-center relative overflow-hidden">
+                        <h3 class="text-lg font-bold text-white mb-6 flex items-center gap-2 self-start relative z-10">
+                            <i data-lucide="brain-circuit" class="w-5 h-5 text-[#D4AF37]"></i>
+                            Áreas de Expertise
+                        </h3>
+
+                        <!-- Tags em Tópicos -->
+                        <div class="flex flex-wrap gap-2 mb-8 w-full relative z-10">
+                            <span
+                                class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-gray-300 hover:text-white hover:border-[#D4AF37]/50 transition-colors shadow-sm">Data
+                                Science</span>
+                            <span
+                                class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-gray-300 hover:text-white hover:border-[#D4AF37]/50 transition-colors shadow-sm">Business
+                                Intelligence</span>
+                            <span
+                                class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-gray-300 hover:text-white hover:border-[#D4AF37]/50 transition-colors shadow-sm">Desempenho
+                                Futebol</span>
+                            <span
+                                class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-gray-300 hover:text-white hover:border-[#D4AF37]/50 transition-colors shadow-sm">Machine
+                                Learning</span>
+                            <span
+                                class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-gray-300 hover:text-white hover:border-[#D4AF37]/50 transition-colors shadow-sm">KPIs
+                                Estratégicos</span>
+                        </div>
+
+                        <!-- Gráfico de Radar Decorativo -->
+                        <div class="relative w-full max-w-[280px] aspect-square group z-10">
+                            <div
+                                class="absolute inset-0 bg-[#D4AF37]/10 rounded-full blur-[40px] opacity-70 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none">
+                            </div>
+                            <canvas id="expertiseChart" class="relative z-10"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Redes Sociais -->
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <i data-lucide="link" class="w-5 h-5 text-[#D4AF37]"></i>
+                        Conecte-se
+                    </h3>
+                    <div class="flex flex-col gap-3">
+                        <a href="https://www.linkedin.com/in/gabriel-coutinho-292309a5/" target="_blank"
+                            class="flex items-center gap-3 px-4 py-3 bg-white/5 border border-white/10 rounded-xl hover:bg-[#0077B5]/20 hover:border-[#0077B5] transition-all group">
+                            <i data-lucide="linkedin"
+                                class="w-5 h-5 text-gray-400 group-hover:text-[#0077b5] transition-colors"></i>
+                            <span class="text-sm font-medium text-gray-300 group-hover:text-white">LinkedIn</span>
+                        </a>
+                        <a href="https://www.instagram.com/coutinho_analytics/" target="_blank"
+                            class="flex items-center gap-3 px-4 py-3 bg-white/5 border border-white/10 rounded-xl hover:bg-[#E1306C]/20 hover:border-[#E1306C] transition-all group">
+                            <i data-lucide="instagram"
+                                class="w-5 h-5 text-gray-400 group-hover:text-[#E1306C] transition-colors"></i>
+                            <span class="text-sm font-medium text-gray-300 group-hover:text-white">Instagram</span>
+                        </a>
+                        <a href="#" target="_blank"
+                            class="flex items-center gap-3 px-4 py-3 bg-white/5 border border-white/10 rounded-xl hover:bg-white/20 hover:border-white/40 transition-all group">
+                            <!-- Como o Lucide pode não ter X logo, usando twitter -->
+                            <i data-lucide="twitter"
+                                class="w-5 h-5 text-gray-400 group-hover:text-white transition-colors"></i>
+                            <span class="text-sm font-medium text-gray-300 group-hover:text-white">X /
+                                Twitter</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Biography & Experience -->
+                <div class="lg:col-span-8 flex flex-col gap-8 reveal-up" style="animation-delay: 0.2s;">
+
+                    <!-- Bio Summary -->
+                    <div class="glass-panel p-8 rounded-3xl border-l-[3px] border-l-[#D4AF37]">
+                        <p class="text-lg text-gray-300 leading-relaxed italic">
+                            "Apaixonado por Futebol e pelo Universo Data Science."
+                        </p>
+                    </div>
+
+                    <!-- Timeline/Experience -->
+                    <div class="space-y-6">
+                        <h3 class="text-2xl font-bold text-white mb-4 flex items-center gap-3">
+                            <i data-lucide="briefcase" class="w-6 h-6 text-[#D4AF37]"></i>
+                            Trajetória Profissional
+                        </h3>
+
+                        <!-- CEI Energética -->
+                        <div class="flex gap-4 group">
+                            <div class="flex flex-col items-center">
+                                <div
+                                    class="w-4 h-4 rounded-full bg-[#D4AF37] shadow-[0_0_10px_#D4AF37] group-hover:scale-125 transition-transform">
+                                </div>
+                                <div class="w-0.5 h-full bg-gradient-to-b from-[#D4AF37] to-white/10 my-2"></div>
+                            </div>
+                            <div class="pb-8">
+                                <h4 class="text-xl font-bold text-white">Especialista em Dados</h4>
+                                <span class="text-[#D4AF37] text-sm font-bold uppercase tracking-wider block mb-1">CEI
+                                    Energética</span>
+                                <span class="text-gray-500 text-xs block mb-2">mar de 2022 - até o momento |
+                                    Belo Horizonte, MG</span>
+                            </div>
+                        </div>
+
+                        <!-- Isvor -->
+                        <div class="flex gap-4 group">
+                            <div class="flex flex-col items-center">
+                                <div
+                                    class="w-3 h-3 rounded-full bg-white/30 group-hover:bg-[#D4AF37] transition-colors mt-1">
+                                </div>
+                                <div class="w-0.5 h-full bg-white/10 my-2"></div>
+                            </div>
+                            <div class="pb-8">
+                                <h4 class="text-xl font-bold text-white">Analista Business Intelligence</h4>
+                                <span class="text-gray-400 text-sm font-bold uppercase tracking-wider block mb-1">Isvor
+                                    Educação Corporativa</span>
+                                <span class="text-gray-500 text-xs block mb-2">ago de 2017 - mar de 2022 · 4 anos 8
+                                    meses | Betim, MG</span>
+                            </div>
+                        </div>
+
+                        <!-- FCA -->
+                        <div class="flex gap-4 group">
+                            <div class="flex flex-col items-center">
+                                <div
+                                    class="w-3 h-3 rounded-full bg-white/30 group-hover:bg-[#D4AF37] transition-colors mt-1">
+                                </div>
+                                <div class="w-0.5 h-full bg-white/10 my-2"></div>
+                            </div>
+                            <div class="pb-8">
+                                <h4 class="text-xl font-bold text-white">Commercial Operations</h4>
+                                <span class="text-gray-400 text-sm font-bold uppercase tracking-wider block mb-1">FCA
+                                    Fiat Chrysler Automobiles</span>
+                                <span class="text-gray-500 text-xs block mb-2">ago de 2014 - jul de 2017 · 3 anos |
+                                    Betim, MG</span>
+                            </div>
+                        </div>
+
+                        <!-- Manpower / Fiat Live Store -->
+                        <div class="flex gap-4 group">
+                            <div class="flex flex-col items-center">
+                                <div
+                                    class="w-3 h-3 rounded-full bg-[#D4AF37]/50 group-hover:bg-[#D4AF37] transition-colors mt-1">
+                                </div>
+                                <div class="w-0.5 h-full bg-white/10 my-2"></div>
+                            </div>
+                            <div class="pb-8">
+                                <h4 class="text-xl font-bold text-white">Technical Consultant</h4>
+                                <span
+                                    class="text-gray-400 text-sm font-bold uppercase tracking-wider block mb-1">Manpower
+                                    Brasil</span>
+                                <span class="text-gray-500 text-xs block mb-3">mai de 2013 - abr de 2014 · 1 ano |
+                                    Betim, MG</span>
+
+                                <div class="glass-panel p-4 rounded-xl border-l-[2px] border-[#D4AF37]">
+                                    <p class="text-sm text-gray-300 font-medium mb-2">
+                                        <i data-lucide="award" class="inline w-4 h-4 text-[#D4AF37] mr-1"></i>
+                                        Projeto pioneiro: Fiat Live Store - Vencedor do Prêmio Innovation Lions (Cannes Lions Festival of Creativity 2014 https://www.canneslions.com)
+                                    </p>
+                                    <p class="text-xs text-gray-400">Atuação na Equipe de Experts Fiat no atendimento
+                                        aos clientes via web.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fiat Spa -->
+                        <div class="flex gap-4 group">
+                            <div class="flex flex-col items-center">
+                                <div
+                                    class="w-3 h-3 rounded-full bg-white/30 group-hover:bg-[#D4AF37] transition-colors mt-1">
+                                </div>
+                                <div class="w-0.5 h-full bg-white/10 my-2"></div>
+                            </div>
+                            <div class="pb-8">
+                                <h4 class="text-xl font-bold text-white">Trainee</h4>
+                                <span class="text-gray-400 text-sm font-bold uppercase tracking-wider block mb-1">Fiat
+                                    Spa</span>
+                                <span class="text-gray-500 text-xs block mb-2">jul de 2012 - mai de 2013 · 11 meses |
+                                    Betim, MG</span>
+                                <p class="text-xs text-gray-400">Programa de estágio da FCA.</p>
+                            </div>
+                        </div>
+
+                        <!-- ZF -->
+                        <div class="flex gap-4 group">
+                            <div class="flex flex-col items-center">
+                                <div
+                                    class="w-3 h-3 rounded-full bg-white/30 group-hover:bg-[#D4AF37] transition-colors mt-1">
+                                </div>
+                                <div class="w-0.5 h-full bg-white/10 my-2"></div>
+                            </div>
+                            <div class="pb-8">
+                                <h4 class="text-xl font-bold text-white">Trainee</h4>
+                                <span class="text-gray-400 text-sm font-bold uppercase tracking-wider block mb-1">ZF
+                                    Friedrichshafen</span>
+                                <span class="text-gray-500 text-xs block mb-2">mai de 2011 - jun de 2012 · 1 ano 2 meses
+                                    | Betim, MG</span>
+                            </div>
+                        </div>
+
+                        <!-- Cirurginox -->
+                        <div class="flex gap-4 group">
+                            <div class="flex flex-col items-center">
+                                <div
+                                    class="w-3 h-3 rounded-full bg-white/30 group-hover:bg-[#D4AF37] transition-colors mt-1">
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white">Assistente Administrativo</h4>
+                                <span
+                                    class="text-gray-400 text-sm font-bold uppercase tracking-wider block mb-1">Cirurginox
+                                    Comercio de Equipamentos</span>
+                                <span class="text-gray-500 text-xs block mb-2">fev de 2009 - ago de 2009 · 7 meses |
+                                    Contagem, MG</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education Grid (Movido para baixo da trajetória profissional) -->
+                    <h3 class="text-2xl font-bold text-white mb-4 mt-8 flex items-center gap-3">
+                        <i data-lucide="graduation-cap" class="w-6 h-6 text-[#D4AF37]"></i>
+                        Formação e Certificações
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-6 mb-12">
+                        <div class="glass-panel p-6 rounded-2xl hover:bg-white/5 transition-colors">
+                            <div
+                                class="w-10 h-10 bg-[#D4AF37]/10 rounded-lg flex items-center justify-center text-[#D4AF37] mb-4">
+                                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-white mb-1">MBA em IA e Analytics</h4>
+                            <p class="text-gray-400 text-xs">FGV</p>
+                        </div>
+
+                        <div class="glass-panel p-6 rounded-2xl hover:bg-white/5 transition-colors">
+                            <div
+                                class="w-10 h-10 bg-[#D4AF37]/10 rounded-lg flex items-center justify-center text-[#D4AF37] mb-4">
+                                <i data-lucide="scroll-text" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-white mb-1">Pós-Graduação</h4>
+                            <p class="text-gray-400 text-xs">Business Intelligence e Analytics</p>
+                        </div>
+
+                        <div class="glass-panel p-6 rounded-2xl hover:bg-white/5 transition-colors">
+                            <div
+                                class="w-10 h-10 bg-[#D4AF37]/10 rounded-lg flex items-center justify-center text-[#D4AF37] mb-4">
+                                <i data-lucide="book-open" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-white mb-1">Graduação</h4>
+                            <p class="text-gray-400 text-xs">Gestão Financeira</p>
+                        </div>
+
+                        <div
+                            class="glass-panel p-6 rounded-2xl hover:bg-white/5 transition-colors border border-[#D4AF37]/30">
+                            <div
+                                class="w-10 h-10 bg-[#D4AF37] rounded-lg flex items-center justify-center text-black mb-4 shadow-[0_0_15px_#D4AF37]">
+                                <i data-lucide="medal" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-white mb-1">Licença A</h4>
+                            <p class="text-gray-300 text-xs">Analista de Desempenho CBF Academy</p>
+                        </div>
+                    </div>
+
+                    <!-- Certificate Image Section -->
+                    <div class="rounded-2xl overflow-hidden border border-white/10 group relative mb-12">
+                        <div
+                            class="absolute inset-0 bg-black/50 group-hover:bg-transparent transition-colors z-10 pointer-events-none">
+                        </div>
+                        <img src="assets/images/author_certificate_cbf.png" alt="Certificado CBF"
+                            class="w-full object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-500">
+                        <div
+                            class="absolute top-4 right-4 z-20 bg-black/80 backdrop-blur px-3 py-1 rounded text-xs text-white font-bold border border-white/10">
+                            Certificação Oficial
+                        </div>
+                    </div>
+
+                </div>
+            </div> <!-- End of Grid Layout -->
+
+            <!-- Projects Carousel Section -->
+            <div class="mt-20 reveal-up" style="animation-delay: 0.3s;">
+                <div class="flex justify-between items-end mb-8">
+                    <div>
+                        <h2 class="text-3xl font-bold text-white mb-2 flex items-center gap-3">
+                            <i data-lucide="layout-template" class="w-7 h-7 text-[#D4AF37]"></i>
+                            Conheça nossos projetos
+                        </h2>
+                        <p class="text-gray-400">Arraste para o lado ou utilize a rolagem para explorar.</p>
+                    </div>
+                </div>
+
+                <!-- Carousel Container -->
+                <div id="projects-carousel"
+                    class="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-8 pt-2 hide-scrollbar relative group"
+                    style="scrollbar-width: thin; scrollbar-color: #D4AF37 #1E293B;">
+
+                    <!-- Cruzeiro Querido -->
+                    <div
+                        class="snap-center shrink-0 w-[300px] md:w-[400px] glass-panel rounded-2xl overflow-hidden hover:border-[#D4AF37]/50 transition-all hover:shadow-[0_10px_30px_rgba(212,175,55,0.1)] group/card flex flex-col">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="assets/images/Cruzeiro-querido.png" alt="Cruzeiro Querido"
+                                class="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0F172A] to-transparent"></div>
+                        </div>
+                        <div class="p-6 pt-2 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3
+                                    class="text-xl font-bold text-white mb-2 group-hover/card:text-[#D4AF37] transition-colors">
+                                    Cruzeiro Querido</h3>
+                                <p class="text-sm text-gray-400 mb-4 line-clamp-2">Plataforma analítica com módulos
+                                    dedicados aos dados do Cruzeiro.</p>
+                            </div>
+                            <a href="https://cruzeiroquerido.netlify.app/" target="_blank"
+                                class="inline-flex w-fit items-center gap-2 text-sm font-bold text-[#D4AF37] hover:bg-[#D4AF37]/10 px-4 py-2 rounded-lg transition-colors border border-transparent hover:border-[#D4AF37]/30">
+                                Acessar Projeto <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Galo Doido -->
+                    <div
+                        class="snap-center shrink-0 w-[300px] md:w-[400px] glass-panel rounded-2xl overflow-hidden hover:border-[#D4AF37]/50 transition-all hover:shadow-[0_10px_30px_rgba(212,175,55,0.1)] group/card flex flex-col">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="assets/images/Galo-doido.png" alt="Galo Doido"
+                                class="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0F172A] to-transparent"></div>
+                        </div>
+                        <div class="p-6 pt-2 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3
+                                    class="text-xl font-bold text-white mb-2 group-hover/card:text-[#D4AF37] transition-colors">
+                                    Galo Doido</h3>
+                                <p class="text-sm text-gray-400 mb-4 line-clamp-2">Inteligência esportiva e dados
+                                    analíticos
+                                    aplicados ao Atlético-MG.</p>
+                            </div>
+                            <a href="https://galo-doido.netlify.app/" target="_blank"
+                                class="inline-flex w-fit items-center gap-2 text-sm font-bold text-[#D4AF37] hover:bg-[#D4AF37]/10 px-4 py-2 rounded-lg transition-colors border border-transparent hover:border-[#D4AF37]/30">
+                                Acessar Projeto <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- ==============================================
+                         PROJETO CUIABÁ - OCULTO TEMPORARIAMENTE
+                         (Aguardando permissão de divulgação) 
+                    <div
+                        class="snap-center shrink-0 w-[300px] md:w-[400px] glass-panel rounded-2xl overflow-hidden hover:border-[#D4AF37]/50 transition-all hover:shadow-[0_10px_30px_rgba(212,175,55,0.1)] group/card flex flex-col">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="assets/images/Cuiaba.png" alt="Cuiabá"
+                                class="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0F172A] to-transparent"></div>
+                        </div>
+                        <div class="p-6 pt-2 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3
+                                    class="text-xl font-bold text-white mb-2 group-hover/card:text-[#D4AF37] transition-colors">
+                                    Cuiabá</h3>
+                                <p class="text-sm text-gray-400 mb-4 line-clamp-2">Desenvolvimento e suporte junto ao
+                                    dpto Futebol do Cuibá, Análises e Inteligência de Dados.</p>
+                            </div>
+                            <a href="#" target="_blank"
+                                class="inline-flex w-fit items-center gap-2 text-sm font-bold text-gray-500 hover:text-[#D4AF37] transition-colors cursor-pointer">
+                                Acessar Projeto <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                    ============================================== -->
+
+                    <!-- Campo Analítico -->
+                    <div
+                        class="snap-center shrink-0 w-[300px] md:w-[400px] glass-panel rounded-2xl overflow-hidden hover:border-[#D4AF37]/50 transition-all hover:shadow-[0_10px_30px_rgba(212,175,55,0.1)] group/card flex flex-col">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="assets/images/campo-analitico.png" alt="Campo Analítico"
+                                class="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-700 text-transparent"
+                                onerror="this.src=''; this.className='w-full h-full bg-gradient-to-r from-blue-900 to-[#0F172A]'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0F172A] to-transparent"></div>
+                        </div>
+                        <div class="p-6 pt-2 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3
+                                    class="text-xl font-bold text-white mb-2 group-hover/card:text-[#D4AF37] transition-colors">
+                                    Portal Campo Analítico</h3>
+                                <p class="text-sm text-gray-400 mb-4 line-clamp-2">Nossa estrutura centralizada e portal
+                                    institucional de análises.</p>
+                            </div>
+                            <a href="https://campoanalitico.netlify.app/" target="_blank"
+                                class="inline-flex w-fit items-center gap-2 text-sm font-bold text-[#D4AF37] hover:bg-[#D4AF37]/10 px-4 py-2 rounded-lg transition-colors border border-transparent hover:border-[#D4AF37]/30">
+                                Acessar Projeto <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- CEINTEC -->
+                    <div
+                        class="snap-center shrink-0 w-[300px] md:w-[400px] glass-panel rounded-2xl overflow-hidden hover:border-[#D4AF37]/50 transition-all hover:shadow-[0_10px_30px_rgba(212,175,55,0.1)] group/card flex flex-col">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="assets/images/CEINTEC.png" alt="CEINTEC"
+                                class="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-700 text-transparent"
+                                onerror="this.src=''; this.className='w-full h-full bg-gradient-to-r from-indigo-900 to-[#0F172A]'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0F172A] to-transparent"></div>
+                        </div>
+                        <div class="p-6 pt-2 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3
+                                    class="text-xl font-bold text-white mb-2 group-hover/card:text-[#D4AF37] transition-colors">
+                                    CEINTEC</h3>
+                                <p class="text-sm text-gray-400 mb-4 line-clamp-2">PDI e Avaliações de Competência
+                                    estruturadas via ecossistema corporativo.</p>
+                            </div>
+                            <a href="#" target="_blank"
+                                class="inline-flex w-fit items-center gap-2 text-sm font-bold text-gray-500 hover:text-[#D4AF37] transition-colors cursor-pointer">
+                                Acessar Projeto <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Universo da Análise -->
+                    <div
+                        class="snap-center shrink-0 w-[300px] md:w-[400px] glass-panel rounded-2xl overflow-hidden hover:border-[#D4AF37]/50 transition-all hover:shadow-[0_10px_30px_rgba(212,175,55,0.1)] group/card flex flex-col">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="assets/images/Universo.png" alt="Universo da Análise"
+                                class="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-700 text-transparent"
+                                onerror="this.src=''; this.className='w-full h-full bg-gradient-to-r from-[#D4AF37]/30 to-[#0F172A]'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0F172A] to-transparent"></div>
+                        </div>
+                        <div class="p-6 pt-2 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3
+                                    class="text-xl font-bold text-white mb-2 group-hover/card:text-[#D4AF37] transition-colors">
+                                    Universo da Análise</h3>
+                                <p class="text-sm text-gray-400 mb-4 line-clamp-2">Modelos e dashboards focados em
+                                    estatísticas holísticas do esporte.</p>
+                            </div>
+                            <a href="https://universodaanalise.netlify.app/" target="_blank"
+                                class="inline-flex w-fit items-center gap-2 text-sm font-bold text-[#D4AF37] hover:bg-[#D4AF37]/10 px-4 py-2 rounded-lg transition-colors border border-transparent hover:border-[#D4AF37]/30">
+                                Acessar Projeto <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Background Decor (Neural Swarm style subtle) -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-[#D4AF37]/5 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-900/10 rounded-full blur-[100px]"></div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Chart.js - Expertise Radar Setup
+        document.addEventListener('DOMContentLoaded', function () {
+            const ctx = document.getElementById('expertiseChart').getContext('2d');
+
+            // Criar Gradiente para o Fundo do Radar
+            const gradientBg = ctx.createRadialGradient(
+                ctx.canvas.width / 2, ctx.canvas.height / 2, 0,
+                ctx.canvas.width / 2, ctx.canvas.height / 2, ctx.canvas.width / 2
+            );
+            gradientBg.addColorStop(0, 'rgba(212, 175, 55, 0.6)');
+            gradientBg.addColorStop(0.7, 'rgba(212, 175, 55, 0.2)');
+            gradientBg.addColorStop(1, 'rgba(212, 175, 55, 0.05)');
+
+            // Criar Gradiente para a Borda do Radar
+            const gradientBorder = ctx.createLinearGradient(0, 0, 0, ctx.canvas.height);
+            gradientBorder.addColorStop(0, '#D4AF37');
+            gradientBorder.addColorStop(1, '#FBBF24');
+
+            // Dados e configurações do radar como conceitual
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        'Data Science',
+                        ['Business', 'Intelligence'],
+                        ['Desempenho', 'Futebol'],
+                        ['Machine', 'Learning', '& I.A.'],
+                        ['KPIs', 'Estratégicos']
+                    ],
+                    datasets: [{
+                        label: 'Nível Conceitual',
+                        data: [94, 98, 88, 90, 93],
+                        backgroundColor: gradientBg,
+                        borderColor: gradientBorder,
+                        borderWidth: 3,
+                        pointBackgroundColor: '#FFFFFF',
+                        pointBorderColor: '#D4AF37',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        tension: 0, // Retirando a suavização para ficar 'poligonal' e geométrico
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    events: [],
+                    scales: {
+                        r: {
+                            angleLines: {
+                                color: 'rgba(212, 175, 55, 0.15)' // Linhas mais sutis em dourado
+                            },
+                            grid: {
+                                color: 'rgba(212, 175, 55, 0.1)'
+                            },
+                            pointLabels: {
+                                color: 'rgba(212, 175, 55, 0.9)', // Fonte dourada visivel
+                                font: {
+                                    size: 11,
+                                    family: "'Inter', sans-serif",
+                                    weight: '700'
+                                }
+                            },
+                            ticks: {
+                                display: false,
+                                min: 50,
+                                max: 100,
+                                stepSize: 50
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            enabled: false
+                        }
+                    }
+                }
+            });
+        });
+
+        // Carrossel - Auto Scroll Automático
+        document.addEventListener('DOMContentLoaded', function () {
+            const carousel = document.getElementById('projects-carousel');
+            let autoScrollInterval;
+
+            function startAutoScroll() {
+                autoScrollInterval = setInterval(() => {
+                    const maxScrollLeft = carousel.scrollWidth - carousel.clientWidth;
+                    // Se chegou no final (com margem de erro), volta pro começo
+                    if (carousel.scrollLeft >= maxScrollLeft - 10) {
+                        carousel.scrollTo({ left: 0, behavior: 'smooth' });
+                    } else {
+                        carousel.scrollBy({ left: 350, behavior: 'smooth' });
+                    }
+                }, 3500); // Executa a cada 3.5 segundos
+            }
+
+            if (carousel) {
+                startAutoScroll();
+
+                // Pausa quando passa o mouse (Desktop)
+                carousel.addEventListener('mouseenter', () => clearInterval(autoScrollInterval));
+                carousel.addEventListener('mouseleave', startAutoScroll);
+
+                // Pausa quando toca a tela (Mobile)
+                carousel.addEventListener('touchstart', () => clearInterval(autoScrollInterval), { passive: true });
+                carousel.addEventListener('touchend', startAutoScroll, { passive: true });
+            }
+        });
+
+    </script>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-white/5 relative z-10">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <p class="text-xs text-gray-500 font-medium tracking-wide">
+                &copy; <span id="current-year"></span> Coutinho Analytics. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>

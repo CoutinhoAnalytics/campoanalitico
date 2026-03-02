@@ -1,0 +1,83 @@
+/* Match Intelligence Module Styles */
+
+#match-intelligence-view {
+    height: calc(100vh - 180px);
+    /* Adjust based on header */
+    display: flex;
+    flex-direction: column;
+    background-color: #1a1a1a;
+    position: relative;
+    z-index: 50;
+    border-radius: 12px;
+    margin-top: 10px;
+}
+
+#tactical-board-container {
+    background: #1e1e1e;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+canvas#tactical-board {
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+}
+
+/* Timeline Controls */
+.timeline-slider-container {
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.4);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+input[type=range].premium-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    background: transparent;
+}
+
+input[type=range].premium-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    background: #D4AF37;
+    cursor: pointer;
+    margin-top: -6px;
+    box-shadow: 0 0 10px #D4AF37;
+}
+
+input[type=range].premium-slider::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 4px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+}
+
+/* Feed Items */
+.feed-item {
+    border-left: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.feed-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.feed-item.active {
+    border-left-color: #D4AF37;
+    background: rgba(212, 175, 55, 0.1);
+}
+
+/* Team Colors for Dynamic Use */
+.team-color-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
